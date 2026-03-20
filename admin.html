@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BNBC 2020 Exam — Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+Bengali:wght@400;600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0a3d2b;--green-mid:#1a6645;--green-lite:#27c47d;
+  --gold:#c8973a;--gold-lite:#f0c060;--cream:#faf7f0;
+  --ink:#1a1a1a;--ink-mid:#3a3a3a;--ink-light:#6b6b6b;--border:#d4c9a8;
+  --correct:#0e6b40;--correct-bg:#e8f7ef;--wrong:#b03030;--wrong-bg:#fdf0f0;
+  --r:0.45rem;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+
+/* AUTH SCREEN */
+#auth-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem}
+.auth-card{background:white;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;width:100%;max-width:420px;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.auth-header{background:var(--green);padding:1.5rem;text-align:center;color:white}
+.auth-header .lock{font-size:2.5rem;margin-bottom:.5rem}
+.auth-header h1{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--gold-lite)}
+.auth-header p{font-size:.75rem;color:rgba(255,255,255,.6);margin-top:.25rem}
+.auth-form{padding:2rem}
+.auth-form label{font-size:.8rem;font-weight:700;color:var(--ink-light);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.4rem}
+.auth-form input{width:100%;padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:var(--r);font-size:.95rem;font-family:'DM Sans',sans-serif;background:var(--cream);margin-bottom:1rem}
+.auth-form input:focus{outline:none;border-color:var(--green-mid);background:white}
+.auth-btn{width:100%;padding:.9rem;background:var(--green);color:white;border:none;border-radius:var(--r);font-size:.95rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s}
+.auth-btn:hover{background:var(--green-mid)}
+.auth-error{background:var(--wrong-bg);color:var(--wrong);font-size:.8rem;padding:.5rem .75rem;border-radius:var(--r);margin-top:.75rem;display:none;border:1px solid var(--wrong)}
+
+/* DASHBOARD */
+#dashboard{display:none}
+header{background:var(--green);color:white;padding:.75rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.header-left{display:flex;align-items:center;gap:.85rem}
+.header-left .flag{font-size:1.6rem}
+.header-left h1{font-family:'Fraunces',serif;font-size:.95rem;color:var(--gold-lite)}
+.header-left p{font-size:.7rem;color:rgba(255,255,255,.6);margin-top:.1rem}
+.header-actions{display:flex;gap:.75rem;align-items:center}
+.hdr-btn{padding:.4rem 1rem;border-radius:2rem;font-size:.75rem;font-weight:700;cursor:pointer;border:1.5px solid;font-family:'DM Sans',sans-serif;transition:all .15s}
+.hdr-btn.csv{background:var(--gold);color:var(--green);border-color:var(--gold)}
+.hdr-btn.csv:hover{background:var(--gold-lite)}
+.hdr-btn.clear{background:transparent;color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.3)}
+.hdr-btn.clear:hover{background:rgba(255,255,255,.1);color:white}
+.hdr-btn.logout{background:transparent;color:rgba(255,255,255,.55);border-color:rgba(255,255,255,.2);font-size:.7rem}
+
+.main{padding:1.5rem 2rem;max-width:1400px;margin:0 auto}
+
+/* SUMMARY CARDS */
+.summary-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-bottom:1.5rem}
+.sum-card{background:white;border:1px solid var(--border);border-radius:var(--r);padding:1rem;text-align:center}
+.sum-card .s-val{font-family:'Fraunces',serif;font-size:2rem;font-weight:900;color:var(--green);display:block}
+.sum-card .s-lbl{font-size:.7rem;color:var(--ink-light);margin-top:.2rem;display:block}
+
+/* FILTERS */
+.filters{background:white;border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:1.25rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.filters label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-light)}
+.filters select,.filters input[type=text]{padding:.4rem .65rem;border:1.5px solid var(--border);border-radius:var(--r);font-size:.82rem;font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}
+.filters select:focus,.filters input:focus{outline:none;border-color:var(--green-mid)}
+.filter-btn{padding:.4rem .9rem;border-radius:var(--r);font-size:.78rem;font-weight:700;cursor:pointer;border:1.5px solid var(--green);background:var(--green);color:white;font-family:'DM Sans',sans-serif}
+.filter-btn.reset{background:white;color:var(--ink-mid);border-color:var(--border)}
+.filter-divider{border:none;border-left:1px solid var(--border);height:1.5rem}
+
+/* PART ANALYSIS */
+.part-analysis{background:white;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1.25rem}
+.section-title{padding:.85rem 1.25rem;background:var(--green);color:var(--gold-lite);font-size:.8rem;font-weight:700;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center}
+.part-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--border)}
+.part-cell{padding:.85rem 1rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center}
+.part-cell:nth-child(5n){border-right:none}
+.part-cell .pc-label{font-size:.68rem;font-weight:700;color:var(--ink-light);letter-spacing:.06em;display:block;margin-bottom:.35rem}
+.part-cell .pc-pct{font-size:1.4rem;font-weight:900;font-family:'Fraunces',serif;color:var(--green)}
+.part-cell .pc-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:.35rem}
+.part-cell .pc-fill{height:100%;background:var(--green-lite);border-radius:2px}
+.part-cell.low .pc-pct{color:var(--wrong)}
+.part-cell.low .pc-fill{background:var(--wrong)}
+.part-cell.mid .pc-pct{color:var(--gold)}
+.part-cell.mid .pc-fill{background:var(--gold)}
+
+/* TABLE */
+.table-wrap{background:white;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1.5rem}
+.table-container{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+thead{background:var(--green);color:white}
+thead th{padding:.65rem .9rem;text-align:left;font-size:.68rem;letter-spacing:.08em;font-weight:700;white-space:nowrap}
+thead th:last-child{text-align:center}
+tbody tr:nth-child(even){background:#f9f7f3}
+tbody tr:hover{background:#f0faf5}
+tbody td{padding:.6rem .9rem;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+.td-serial{font-family:'Source Code Pro',monospace;font-size:.78rem;color:var(--ink-light)}
+.td-name{font-weight:600}
+.td-bn{font-family:'Noto Sans Bengali',sans-serif;font-size:.8rem;color:var(--ink-light)}
+.td-score{font-family:'Source Code Pro',monospace;font-weight:700;font-size:.9rem;text-align:center}
+.td-pct{font-family:'Source Code Pro',monospace;font-weight:700;text-align:center}
+.td-lang{text-align:center}
+.badge-ja{background:#f0f8ff;color:#2255aa;font-size:.65rem;padding:.15rem .45rem;border-radius:2rem;font-weight:700;border:1px solid #aaccee}
+.badge-en{background:#f0fff8;color:#226644;font-size:.65rem;padding:.15rem .45rem;border-radius:2rem;font-weight:700;border:1px solid #aaddcc}
+.td-time{font-family:'Source Code Pro',monospace;font-size:.75rem;color:var(--ink-light)}
+.btn-detail{padding:.25rem .65rem;border-radius:.25rem;font-size:.7rem;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:white;color:var(--ink-light);font-family:'DM Sans',sans-serif;transition:all .1s}
+.btn-detail:hover{border-color:var(--green);color:var(--green)}
+
+/* DETAIL MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.show{display:flex}
+.modal{background:white;border-radius:var(--r);overflow:hidden;width:100%;max-width:700px;max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.modal-header{background:var(--green);color:white;padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center}
+.modal-header h2{font-family:'Fraunces',serif;font-size:1rem;color:var(--gold-lite)}
+.modal-close{background:transparent;border:none;color:white;font-size:1.3rem;cursor:pointer;line-height:1}
+.modal-body{padding:1.25rem}
+.modal-info{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-bottom:1.25rem}
+.mi-item .mi-lbl{font-family:'Noto Sans Bengali',sans-serif;font-size:.75rem;color:var(--ink-light)}
+.mi-item .mi-val{font-weight:700;font-size:.9rem}
+.q-result-row{display:flex;align-items:center;gap:.75rem;padding:.5rem;border-radius:.25rem;margin-bottom:.35rem;font-size:.8rem}
+.q-result-row.correct{background:var(--correct-bg)}
+.q-result-row.wrong{background:var(--wrong-bg)}
+.q-result-row.skip{background:#f5f0e8}
+.qr-num{font-family:'Source Code Pro',monospace;font-weight:700;min-width:2rem;color:var(--ink-light)}
+.qr-status{min-width:1.5rem;text-align:center}
+.qr-info{flex:1;color:var(--ink-mid)}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:4rem 2rem}
+.empty-state .es-icon{font-size:3rem;margin-bottom:1rem}
+.empty-state h3{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--ink-mid);margin-bottom:.5rem}
+.empty-state p{font-size:.85rem;color:var(--ink-light)}
+
+@media(max-width:900px){.summary-grid{grid-template-columns:repeat(3,1fr)}.part-grid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:600px){.summary-grid{grid-template-columns:repeat(2,1fr)}.filters{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="lock">🔐</div>
+      <h1>Admin Dashboard</h1>
+      <p>BNBC 2020 Examination — Data Management</p>
+    </div>
+    <div class="auth-form">
+      <label for="pw-input">Password</label>
+      <input type="password" id="pw-input" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')checkAuth()">
+      <button class="auth-btn" onclick="checkAuth()">Enter Dashboard</button>
+      <div class="auth-error" id="auth-error">Incorrect password. Please try again.</div>
+      <p style="font-size:.72rem;color:var(--ink-light);margin-top:1rem;text-align:center">
+        Default password: <code>DoA2020</code><br>
+        Change in admin.html source: ADMIN_PASSWORD constant
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <header>
+    <div class="header-left">
+      <img src="LOGO_DoA.png" alt="DoA" style="height:2.2rem;object-fit:contain;filter:brightness(0) invert(1);flex-shrink:0">
+      <div style="width:1px;height:1.8rem;background:rgba(255,255,255,.2)"></div>
+      <div>
+        <h1>BNBC 2020 Exam — Admin Dashboard</h1>
+        <p>স্থাপত্য অধিদপ্তর — পরীক্ষার ফলাফল বিশ্লেষণ</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="hdr-btn csv" onclick="exportCSV()">⬇ Export CSV</button>
+      <button class="hdr-btn clear" onclick="clearAllData()">🗑 Clear All Data</button>
+      <button class="hdr-btn logout" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <!-- Summary Cards -->
+    <div class="summary-grid" id="summary-grid"></div>
+
+    <!-- Part-wise Analysis -->
+    <div class="part-analysis">
+      <div class="section-title">
+        <span>📊 Part-wise Average Score (All Candidates)</span>
+        <span id="part-subtitle" style="font-weight:400;font-size:.72rem;color:rgba(255,255,255,.65)"></span>
+      </div>
+      <div class="part-grid" id="part-grid"></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <label>Filter:</label>
+      <input type="text" id="f-search" placeholder="Search name / serial…" oninput="applyFilters()" style="width:180px">
+      <div class="filter-divider"></div>
+      <label>Language:</label>
+      <select id="f-lang" onchange="applyFilters()">
+        <option value="">All</option>
+        <option value="ja">Japanese (JA)</option>
+        <option value="en">English (EN)</option>
+      </select>
+      <div class="filter-divider"></div>
+      <label>Circle/Div:</label>
+      <select id="f-circle" onchange="applyFilters()"><option value="">All</option></select>
+      <div class="filter-divider"></div>
+      <label>Designation:</label>
+      <select id="f-desig" onchange="applyFilters()"><option value="">All</option></select>
+      <div class="filter-divider"></div>
+      <button class="filter-btn reset" onclick="resetFilters()">✕ Reset</button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <div class="section-title">
+        <span>📋 Individual Results</span>
+        <span id="table-count" style="font-weight:400;font-size:.72rem;color:rgba(255,255,255,.65)"></span>
+      </div>
+      <div class="table-container" id="table-container">
+        <div class="empty-state">
+          <div class="es-icon">📭</div>
+          <h3>No examination data yet</h3>
+          <p>Results will appear here after candidates complete the exam on this device.<br>
+          Data is stored in this browser's localStorage.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-title">Candidate Detail</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const ADMIN_PASSWORD = 'DoA2020'; // ← Change this password
+const STORAGE_KEY = 'bnbc_results_v1';
+const PASS_THRESHOLD = 60; // 60% threshold (internal only)
+
+const PART_MAP = [
+  {label:'Part I', qs:[0,1]},
+  {label:'Part II', qs:[2,3,29]},
+  {label:'Part III', qs:[4,5,6,7,8,28]},
+  {label:'Part IV', qs:[9,10,11,12,13]},
+  {label:'Part V', qs:[14,15]},
+  {label:'Part VI', qs:[16,17]},
+  {label:'Part VII', qs:[18,19,20]},
+  {label:'Part VIII', qs:[21]},
+  {label:'Part IX', qs:[22,23,24]},
+  {label:'Part X', qs:[25,26,27]}
+];
+
+let allResults = [];
+let filtered = [];
+
+// ── AUTH ──
+function checkAuth() {
+  const pw = document.getElementById('pw-input').value;
+  if (pw === ADMIN_PASSWORD) {
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    initDashboard();
+  } else {
+    document.getElementById('auth-error').style.display = 'block';
+    document.getElementById('pw-input').value = '';
+  }
+}
+function logout() {
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('auth-screen').style.display = 'flex';
+  document.getElementById('pw-input').value = '';
+}
+
+// ── LOAD DATA ──
+function loadData() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  catch(e) { return []; }
+}
+
+// ── INIT ──
+function initDashboard() {
+  allResults = loadData();
+  populateFilterDropdowns();
+  filtered = [...allResults];
+  renderAll();
+}
+
+function populateFilterDropdowns() {
+  const circles = [...new Set(allResults.map(r => r.circle).filter(c => c && c !== '—'))].sort();
+  const desigs = [...new Set(allResults.map(r => r.designation).filter(d => d && d !== '—'))].sort();
+  const cSel = document.getElementById('f-circle');
+  const dSel = document.getElementById('f-desig');
+  cSel.innerHTML = '<option value="">All</option>' + circles.map(c => `<option>${c}</option>`).join('');
+  dSel.innerHTML = '<option value="">All</option>' + desigs.map(d => `<option>${d}</option>`).join('');
+}
+
+// ── FILTERS ──
+function applyFilters() {
+  const search = document.getElementById('f-search').value.toLowerCase();
+  const lang = document.getElementById('f-lang').value;
+  const circle = document.getElementById('f-circle').value;
+  const desig = document.getElementById('f-desig').value;
+  filtered = allResults.filter(r => {
+    if (search && !(r.name||'').toLowerCase().includes(search) && !(r.serial||'').toLowerCase().includes(search)) return false;
+    if (lang && r.lang !== lang) return false;
+    if (circle && r.circle !== circle) return false;
+    if (desig && r.designation !== desig) return false;
+    return true;
+  });
+  renderAll();
+}
+function resetFilters() {
+  document.getElementById('f-search').value = '';
+  document.getElementById('f-lang').value = '';
+  document.getElementById('f-circle').value = '';
+  document.getElementById('f-desig').value = '';
+  filtered = [...allResults];
+  renderAll();
+}
+
+// ── RENDER ALL ──
+function renderAll() {
+  renderSummary();
+  renderPartAnalysis();
+  renderTable();
+}
+
+// ── SUMMARY CARDS ──
+function renderSummary() {
+  const data = filtered;
+  const n = data.length;
+  const avgScore = n ? Math.round(data.reduce((s,r) => s + r.score, 0) / n * 10) / 10 : 0;
+  const avgPct = n ? Math.round(data.reduce((s,r) => s + r.pct, 0) / n) : 0;
+  const passCount = data.filter(r => r.pct >= PASS_THRESHOLD).length;
+  const avgTime = n ? Math.round(data.reduce((s,r) => s + (r.timeTaken||0), 0) / n) : 0;
+  const avgMins = Math.floor(avgTime/60), avgSecs = avgTime%60;
+  document.getElementById('summary-grid').innerHTML = `
+    <div class="sum-card"><span class="s-val">${n}</span><span class="s-lbl">Total Candidates</span></div>
+    <div class="sum-card"><span class="s-val">${avgScore}</span><span class="s-lbl">Avg Score (/ 30)</span></div>
+    <div class="sum-card"><span class="s-val">${avgPct}%</span><span class="s-lbl">Avg Score (%)</span></div>
+    <div class="sum-card"><span class="s-val">${passCount}</span><span class="s-lbl">≥${PASS_THRESHOLD}% (${n?Math.round(passCount/n*100):0}%)</span></div>
+    <div class="sum-card"><span class="s-val">${avgMins}m${avgSecs}s</span><span class="s-lbl">Avg Time Taken</span></div>
+  `;
+}
+
+// ── PART ANALYSIS ──
+function renderPartAnalysis() {
+  const data = filtered;
+  const n = data.length;
+  document.getElementById('part-subtitle').textContent = `Based on ${n} candidate${n!==1?'s':''}`;
+  if (n === 0) {
+    document.getElementById('part-grid').innerHTML = '<div style="grid-column:1/-1;padding:1.5rem;text-align:center;color:var(--ink-light);font-size:.82rem">No data to display</div>';
+    return;
+  }
+  document.getElementById('part-grid').innerHTML = PART_MAP.map(p => {
+    const maxPts = p.qs.length;
+    const avg = data.reduce((s,r) => {
+      const correct = r.answers ? r.answers.filter(a => p.qs.includes(a.q-1) && a.isCorrect).length : 0;
+      return s + correct;
+    }, 0) / n;
+    const pct = Math.round(avg / maxPts * 100);
+    const cls = pct < 50 ? 'low' : pct < 70 ? 'mid' : '';
+    return `<div class="part-cell ${cls}">
+      <span class="pc-label">${p.label}</span>
+      <span class="pc-pct">${pct}%</span>
+      <div class="pc-bar"><div class="pc-fill" style="width:${pct}%"></div></div>
+      <span style="font-size:.65rem;color:var(--ink-light);display:block;margin-top:.25rem">${p.qs.length} q</span>
+    </div>`;
+  }).join('');
+}
+
+// ── TABLE ──
+function renderTable() {
+  const container = document.getElementById('table-container');
+  document.getElementById('table-count').textContent = `${filtered.length} record${filtered.length!==1?'s':''}`;
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="es-icon">🔍</div><h3>No matching records</h3><p>Try adjusting the filters above.</p></div>`;
+    return;
+  }
+  const sorted = [...filtered].sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp));
+  container.innerHTML = `<table>
+    <thead>
+      <tr>
+        <th>ক্র:নং</th>
+        <th>নাম / Name</th>
+        <th>পদবী</th>
+        <th>সার্কেল/বিভাগ</th>
+        <th>Lang</th>
+        <th>Score</th>
+        <th>%</th>
+        <th>Time</th>
+        <th>Date</th>
+        <th>Detail</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${sorted.map((r,i) => {
+        const dt = new Date(r.timestamp);
+        const dateStr = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+        const timeStr = `${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
+        const mins = Math.floor((r.timeTaken||0)/60), secs = (r.timeTaken||0)%60;
+        const pctColor = r.pct >= PASS_THRESHOLD ? 'var(--correct)' : r.pct >= 50 ? 'var(--gold)' : 'var(--wrong)';
+        return `<tr>
+          <td class="td-serial">${r.serial||'—'}</td>
+          <td class="td-name">${r.name||'—'}</td>
+          <td class="td-bn">${r.designation||'—'}</td>
+          <td class="td-bn">${r.circle||'—'}</td>
+          <td class="td-lang"><span class="badge-${r.lang||'en'}">${(r.lang||'en').toUpperCase()}</span></td>
+          <td class="td-score">${r.score||0} / 30</td>
+          <td class="td-pct" style="color:${pctColor}">${r.pct||0}%</td>
+          <td class="td-time">${mins}m${secs}s</td>
+          <td class="td-time">${dateStr}<br><span style="color:var(--ink-light)">${timeStr}</span></td>
+          <td style="text-align:center"><button class="btn-detail" onclick="showDetail(${i})">Detail</button></td>
+        </tr>`;
+      }).join('')}
+    </tbody>
+  </table>`;
+  // Store sorted for detail lookup
+  window._sortedResults = sorted;
+}
+
+// ── DETAIL MODAL ──
+function showDetail(idx) {
+  const r = window._sortedResults[idx];
+  if (!r) return;
+  const dt = new Date(r.timestamp);
+  document.getElementById('modal-title').textContent = `${r.name||'—'} — ${r.serial||'—'}`;
+  const qRows = (r.answers||[]).map(a => {
+    const cls = a.isCorrect ? 'correct' : (a.selected===null||a.selected===undefined ? 'skip' : 'wrong');
+    const icon = a.isCorrect ? '✅' : (a.selected===null||a.selected===undefined ? '—' : '❌');
+    return `<div class="q-result-row ${cls}">
+      <span class="qr-num">Q${a.q}</span>
+      <span class="qr-status">${icon}</span>
+      <span class="qr-info">Selected: ${a.selected!==null&&a.selected!==undefined ? a.selected+1 : 'None'} | Correct: ${a.correct+1}</span>
+    </div>`;
+  }).join('');
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-info">
+      <div class="mi-item"><div class="mi-lbl">ক্র:নং</div><div class="mi-val">${r.serial||'—'}</div></div>
+      <div class="mi-item"><div class="mi-lbl">নাম</div><div class="mi-val">${r.name||'—'}</div></div>
+      <div class="mi-item"><div class="mi-lbl">পদবী</div><div class="mi-val">${r.designation||'—'}</div></div>
+      <div class="mi-item"><div class="mi-lbl">সার্কেল/বিভাগ</div><div class="mi-val">${r.circle||'—'}</div></div>
+      <div class="mi-item"><div class="mi-lbl">Language</div><div class="mi-val">${(r.lang||'').toUpperCase()}</div></div>
+      <div class="mi-item"><div class="mi-lbl">Score</div><div class="mi-val">${r.score}/30 (${r.pct}%)</div></div>
+      <div class="mi-item"><div class="mi-lbl">Time Taken</div><div class="mi-val">${Math.floor((r.timeTaken||0)/60)}m ${(r.timeTaken||0)%60}s</div></div>
+      <div class="mi-item"><div class="mi-lbl">Timestamp</div><div class="mi-val">${dt.toLocaleString()}</div></div>
+    </div>
+    <div style="font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.65rem">Question-by-Question Results</div>
+    ${qRows || '<p style="color:var(--ink-light);font-size:.82rem">No answer detail available.</p>'}
+  `;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+document.getElementById('modal').addEventListener('click', e => { if (e.target === document.getElementById('modal')) closeModal(); });
+
+// ── CSV EXPORT ──
+function exportCSV() {
+  const data = filtered.length ? filtered : allResults;
+  if (!data.length) { alert('No data to export.'); return; }
+  const headers = ['Serial (ক্র:নং)','Name (নাম)','Designation (পদবী)','Circle/Div (সার্কেল)','Language','Score','Total','Pct(%)','Correct','Wrong','Skipped','TimeTaken(sec)','Timestamp'];
+  // Add per-part columns
+  PART_MAP.forEach(p => headers.push(p.label + ' Score'));
+  PART_MAP.forEach(p => headers.push(p.label + ' %'));
+
+  const rows = data.map(r => {
+    const partScores = PART_MAP.map(p => r.answers ? r.answers.filter(a => p.qs.includes(a.q-1) && a.isCorrect).length : '');
+    const partPcts = PART_MAP.map((p, i) => r.answers ? Math.round(partScores[i] / p.qs.length * 100) : '');
+    return [
+      r.serial||'', r.name||'', r.designation||'', r.circle||'', r.lang||'',
+      r.score||0, r.total||30, r.pct||0, r.score||0, r.wrong||0, r.skipped||0,
+      r.timeTaken||0, r.timestamp||'',
+      ...partScores, ...partPcts
+    ];
+  });
+  const csv = [headers, ...rows].map(row => row.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `bnbc_exam_results_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click(); URL.revokeObjectURL(url);
+}
+
+// ── CLEAR DATA ──
+function clearAllData() {
+  if (!confirm('⚠ This will permanently delete ALL examination results stored in this browser.\n\nMake sure you have exported the CSV first.\n\nAre you sure?')) return;
+  if (!confirm('FINAL CONFIRMATION: Delete all BNBC exam results?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  allResults = []; filtered = [];
+  populateFilterDropdowns();
+  renderAll();
+  alert('All data cleared.');
+}
+
+// Enter key on password field
+document.getElementById('pw-input').addEventListener('keydown', e => { if(e.key==='Enter') checkAuth(); });
+</script>
+</body>
+</html>

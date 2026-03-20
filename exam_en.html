@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BNBC 2020 Building Code Examination (English)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pri:       #1e4b8f;
+  --pri-dark:  #133070;
+  --pri-deep:  #0a1e4a;
+  --pri-light: #eef3fc;
+  --pri-mid:   #3b6abf;
+  --pri-acc:   #5588dd;
+  --gold:      #c8973a;
+  --gold-lite: #f0c060;
+  --cream:     #f6f8fd;
+  --ink:       #080e1a;
+  --ink-mid:   #1e2d48;
+  --ink-light: #4a5a7a;
+  --border:    #ccd5e8;
+  --correct-bg:#e8f7ef;
+  --correct:   #0e6b40;
+  --wrong-bg:  #fdf0f0;
+  --wrong:     #b03030;
+  --skip-bg:   #f0f3f8;
+  --r: 0.45rem;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+
+/* ─── HEADER ─── */
+header{background:var(--pri-deep);color:white;position:sticky;top:0;z-index:100;box-shadow:0 3px 16px rgba(10,30,74,.5)}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.75rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.header-logo{display:flex;align-items:center;gap:.9rem}
+.header-logo img{height:2.4rem;object-fit:contain;filter:brightness(0) invert(1)}
+.header-logo .title-wrap h1{font-family:'Fraunces',serif;font-size:.85rem;font-weight:700;color:var(--gold-lite);letter-spacing:.02em}
+.header-logo .title-wrap p{font-size:.68rem;color:rgba(255,255,255,.52);margin-top:.1rem}
+.lang-switch{text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.8);font-size:.72rem;padding:.3rem .8rem;border-radius:2rem;transition:all .2s;font-family:'DM Sans',sans-serif}
+.lang-switch:hover{background:var(--gold);border-color:var(--gold);color:var(--pri-deep);font-weight:700}
+.header-bottom{display:flex;align-items:center;gap:1.5rem;padding:.45rem 1.75rem;background:var(--pri-dark)}
+#timer-display{font-family:'Source Code Pro',monospace;font-size:1.05rem;font-weight:600;color:var(--gold-lite);min-width:5.2rem}
+#timer-display.urgent{color:#9bb8ff;animation:pulse .8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.progress-wrap{flex:1}
+.progress-label{font-size:.66rem;color:rgba(255,255,255,.52);margin-bottom:.22rem}
+#progress-bar-outer{height:5px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+#progress-bar-inner{height:100%;background:linear-gradient(90deg,var(--pri-acc),var(--gold-lite));border-radius:3px;width:0%;transition:width .4s}
+.answered-count{font-size:.72rem;color:rgba(255,255,255,.68);white-space:nowrap}
+
+/* ─── LAYOUT ─── */
+.exam-container{display:grid;grid-template-columns:275px 1fr;max-width:1300px;margin:0 auto;min-height:calc(100vh - 88px)}
+.sidebar{background:white;border-right:1px solid var(--border);padding:1.4rem 1rem;position:sticky;top:88px;height:calc(100vh - 88px);overflow-y:auto}
+.sidebar-title{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.7rem;padding-bottom:.45rem;border-bottom:1px solid var(--border)}
+.q-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.32rem;margin-bottom:1.2rem}
+.q-dot{aspect-ratio:1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.67rem;font-weight:700;cursor:pointer;background:var(--cream);border:1.5px solid var(--border);color:var(--ink-light);transition:all .15s;text-decoration:none}
+.q-dot:hover{border-color:var(--pri);color:var(--pri)}
+.q-dot.answered{background:var(--pri-dark);border-color:var(--pri-dark);color:white}
+.q-dot.current{border-color:var(--gold);color:var(--gold);border-width:2px}
+.sidebar-stats{background:var(--cream);border-radius:var(--r);padding:.85rem;border:1px solid var(--border)}
+.stat-row{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;padding:.22rem 0}
+.stat-row .label{color:var(--ink-light)}.stat-row .value{font-weight:700}
+.main-content{padding:2rem 2.5rem}
+
+/* ─── REGISTRATION ─── */
+#reg-screen{max-width:660px;margin:0 auto}
+.reg-card{background:white;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:0 3px 16px rgba(10,30,74,.1)}
+.reg-card-header{background:linear-gradient(135deg,var(--pri-deep) 0%,var(--pri-dark) 100%);color:white;padding:1.4rem 1.75rem;display:flex;align-items:center;gap:1rem}
+.reg-logo{height:2.6rem;object-fit:contain;filter:brightness(0) invert(1);flex-shrink:0}
+.reg-header-text h2{font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--gold-lite);margin-bottom:.2rem}
+.reg-header-text p{font-size:.72rem;color:rgba(255,255,255,.62)}
+.reg-form{padding:1.75rem}
+.form-row{margin-bottom:1.2rem}
+.form-label-bn{font-family:'Noto Sans Bengali',sans-serif;font-size:1rem;font-weight:700;color:var(--pri-dark);display:block;margin-bottom:.15rem}
+.form-label-sub{font-size:.7rem;color:var(--ink-light);display:block;margin-bottom:.45rem}
+.req-star{color:var(--pri);font-weight:700;margin-left:.15rem}
+.form-input{width:100%;padding:.7rem .95rem;border:1.5px solid var(--border);border-radius:var(--r);font-size:.9rem;font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);transition:all .18s}
+.form-input:focus{outline:none;border-color:var(--pri);background:white;box-shadow:0 0 0 3px rgba(30,75,143,.1)}
+.form-input.error{border-color:var(--wrong);background:var(--wrong-bg)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.reg-notice{background:#f0f4ff;border:1px solid #b8ccee;border-left:4px solid var(--pri);border-radius:var(--r);padding:.85rem 1.1rem;margin-bottom:1.5rem;font-size:.8rem;line-height:1.75;color:var(--ink-mid)}
+.reg-notice strong{color:var(--pri-dark)}
+.reg-btn{display:block;width:100%;padding:1rem;background:linear-gradient(135deg,var(--pri-dark),var(--pri));color:white;font-size:1rem;font-weight:700;border:none;border-radius:var(--r);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;box-shadow:0 4px 14px rgba(19,48,112,.3);letter-spacing:.02em}
+.reg-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(19,48,112,.4)}
+.reg-btn:active{transform:translateY(0)}
+
+/* ─── COVER ─── */
+#cover-screen{max-width:780px;margin:0 auto;display:none}
+.cover-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--pri-dark);color:var(--gold-lite);font-size:.7rem;font-weight:700;letter-spacing:.1em;padding:.35rem 1rem;border-radius:2rem;margin-bottom:1.5rem;text-transform:uppercase}
+.cover-title{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:900;line-height:1.2;color:var(--pri-deep);margin-bottom:.5rem}
+.cover-sub{font-size:.95rem;color:var(--ink-mid);margin-bottom:2rem}
+.cover-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.cover-card{background:white;border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;text-align:center;box-shadow:0 1px 4px rgba(10,30,74,.06)}
+.cover-card .icon{font-size:1.65rem;margin-bottom:.4rem}
+.cover-card .val{font-size:1.55rem;font-weight:900;color:var(--pri-dark);font-family:'Source Code Pro',monospace}
+.cover-card .lbl{font-size:.68rem;color:var(--ink-light);margin-top:.2rem}
+.cover-notice{background:#f0f4ff;border:1px solid #b8ccee;border-left:4px solid var(--pri);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:2rem;font-size:.83rem;line-height:1.75;color:var(--ink-mid)}
+.cover-notice strong{color:var(--pri-dark)}
+.start-btn{display:inline-flex;align-items:center;gap:.75rem;background:linear-gradient(135deg,var(--pri-dark),var(--pri));color:white;border:none;padding:1rem 2.5rem;font-size:1rem;font-weight:700;border-radius:var(--r);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;box-shadow:0 4px 16px rgba(19,48,112,.38);letter-spacing:.02em}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(19,48,112,.48)}
+
+/* ─── QUESTION ─── */
+#exam-screen{display:none}
+.question-block{background:white;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:2rem;box-shadow:0 1px 5px rgba(10,30,74,.07)}
+.q-header{display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;background:linear-gradient(135deg,var(--pri-deep) 0%,var(--pri-dark) 100%);color:white}
+.q-num{background:var(--gold);color:var(--pri-deep);font-size:.78rem;font-weight:900;width:2.1rem;height:2.1rem;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Source Code Pro',monospace}
+.q-meta{flex:1}
+.q-part{font-size:.67rem;color:rgba(255,255,255,.55);margin-bottom:.14rem}
+.q-instruction{font-size:.76rem;color:var(--gold-lite)}
+.q-body{padding:1.5rem}
+.q-text{font-size:.93rem;line-height:1.78;color:var(--ink);margin-bottom:1.2rem;font-weight:500}
+.options{display:flex;flex-direction:column;gap:.55rem}
+.option-label{display:flex;align-items:flex-start;gap:.82rem;padding:.88rem 1rem;border:1.5px solid var(--border);border-radius:var(--r);cursor:pointer;transition:all .15s;background:var(--cream)}
+.option-label:hover{border-color:var(--pri);background:var(--pri-light)}
+.option-label input[type=radio]{display:none}
+.option-label.selected{border-color:var(--pri-dark);background:var(--pri-light)}
+.option-label.correct-ans{border-color:var(--correct);background:var(--correct-bg)}
+.option-label.wrong-ans{border-color:var(--wrong);background:var(--wrong-bg)}
+.option-marker{width:1.55rem;height:1.55rem;border-radius:50%;background:white;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--ink-light);flex-shrink:0;margin-top:.05rem;font-family:'Source Code Pro',monospace}
+.option-label.selected .option-marker{background:var(--pri-dark);border-color:var(--pri-dark);color:white}
+.option-label.correct-ans .option-marker{background:var(--correct);border-color:var(--correct);color:white}
+.option-label.wrong-ans .option-marker{background:var(--wrong);border-color:var(--wrong);color:white}
+.option-text{font-size:.87rem;line-height:1.65;color:var(--ink-mid)}
+.explanation{display:none;margin-top:1rem;border-top:1px solid var(--border);padding-top:1rem}
+.explanation.show{display:block}
+.exp-verdict{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:700;padding:.28rem .75rem;border-radius:2rem;margin-bottom:.72rem}
+.exp-verdict.correct{background:var(--correct-bg);color:var(--correct)}
+.exp-verdict.wrong{background:var(--wrong-bg);color:var(--wrong)}
+.exp-section{margin-bottom:.82rem}
+.exp-section-title{font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.28rem}
+.exp-content{font-size:.84rem;line-height:1.72;color:var(--ink-mid)}
+.exp-ref{display:inline-block;background:var(--pri-deep);color:var(--gold-lite);font-size:.7rem;font-weight:600;padding:.2rem .62rem;border-radius:.25rem;margin-top:.28rem;font-family:'Source Code Pro',monospace}
+.exp-bsl{background:#f0f4ff;border-left:3px solid #4466bb;padding:.6rem .85rem;border-radius:0 var(--r) var(--r) 0;font-size:.82rem;line-height:1.65;color:#2a3870;margin-top:.5rem}
+.exp-bsl::before{content:"🇯🇵 Comparison with Japan BSL: ";font-weight:700;display:block;margin-bottom:.22rem;font-size:.7rem}
+.q-nav{display:flex;justify-content:space-between;align-items:center;padding:.95rem 1.5rem;background:#f5f7fc;border-top:1px solid var(--border)}
+.nav-btn{display:inline-flex;align-items:center;gap:.38rem;padding:.5rem 1.1rem;border-radius:var(--r);font-size:.8rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:white;color:var(--ink-mid);font-family:'DM Sans',sans-serif;transition:all .15s}
+.nav-btn:hover{border-color:var(--pri);color:var(--pri-dark)}
+.nav-btn:disabled{opacity:.32;cursor:not-allowed}
+.nav-btn.primary{background:linear-gradient(135deg,var(--pri-dark),var(--pri));border-color:var(--pri);color:white}
+.nav-btn.primary:hover{opacity:.88}
+.submit-btn{display:block;width:100%;max-width:420px;margin:2rem auto;padding:1.05rem;background:linear-gradient(135deg,var(--gold),var(--gold-lite));color:var(--pri-deep);font-size:1rem;font-weight:900;border:none;border-radius:var(--r);cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 4px 16px rgba(200,151,58,.38);transition:all .2s;letter-spacing:.02em}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(200,151,58,.5)}
+
+/* ─── RESULT ─── */
+#result-screen{display:none}
+.result-hero{text-align:center;padding:2.75rem 2rem;background:white;border:1px solid var(--border);border-radius:var(--r);margin-bottom:1.5rem;position:relative;overflow:hidden}
+.result-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--pri-deep),var(--pri-acc),var(--gold))}
+.result-score{font-size:4.8rem;font-family:'Source Code Pro',monospace;font-weight:900;color:var(--pri-dark);line-height:1;margin-bottom:.45rem}
+.result-pct{font-size:1.35rem;font-weight:700;color:var(--ink-mid);margin-bottom:.7rem}
+.result-thankyou{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1.4rem;border-radius:2rem;font-weight:700;font-size:.9rem;background:var(--correct-bg);color:var(--correct);border:1.5px solid #b0d9c0;margin-bottom:.8rem}
+.result-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
+.rb-card{padding:.95rem;border-radius:var(--r);border:1px solid var(--border)}
+.rb-card .rb-val{font-size:1.9rem;font-weight:900;font-family:'Source Code Pro',monospace}
+.rb-card .rb-lbl{font-size:.72rem;color:var(--ink-light);margin-top:.2rem}
+.rb-card.c{background:var(--correct-bg)}.rb-card.c .rb-val{color:var(--correct)}
+.rb-card.w{background:var(--wrong-bg)}.rb-card.w .rb-val{color:var(--wrong)}
+.rb-card.s{background:var(--skip-bg)}
+.result-registrant{background:white;border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.5rem;margin-bottom:1.4rem}
+.result-registrant h3{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.7rem}
+.rr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+.rr-item .rr-label{font-family:'Noto Sans Bengali',sans-serif;font-size:.78rem;color:var(--ink-light)}
+.rr-item .rr-val{font-weight:700;font-size:.88rem}
+.result-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.75rem}
+.ra-btn{padding:.65rem 1.6rem;border-radius:var(--r);font-size:.88rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;border:none}
+.ra-btn.primary{background:linear-gradient(135deg,var(--pri-dark),var(--pri));color:white}
+.ra-btn.secondary{background:white;color:var(--pri-dark);border:1.5px solid var(--pri-dark)}
+.ra-btn:hover{opacity:.85;transform:translateY(-1px)}
+.cat-results{background:white;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1.5rem}
+.cat-results-title{padding:.8rem 1.4rem;background:linear-gradient(135deg,var(--pri-deep),var(--pri-dark));color:var(--gold-lite);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cat-row{display:grid;grid-template-columns:110px 1fr 75px;align-items:center;padding:.7rem 1.4rem;gap:1rem;border-bottom:1px solid var(--border);font-size:.8rem}
+.cat-row:last-child{border-bottom:none}
+.cat-label{color:var(--ink-light);font-weight:600}
+.cat-bar-wrap{height:7px;background:var(--cream);border-radius:4px;overflow:hidden}
+.cat-bar{height:100%;background:var(--pri-acc);border-radius:4px;transition:width .8s ease}
+.cat-score{text-align:right;font-weight:700;font-family:'Source Code Pro',monospace}
+
+@media(max-width:900px){
+  .exam-container{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border)}
+  .main-content{padding:1.25rem}
+  .form-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .header-top{padding:.55rem 1rem}
+  .result-breakdown,.rr-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <div class="header-logo">
+      <img src="LOGO_DoA.png" alt="DoA Logo">
+      <div class="title-wrap">
+        <h1>BNBC 2020 — Building Code Examination</h1>
+        <p>স্থাপত্য অধিদপ্তর — গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
+      </div>
+    </div>
+    <a href="exam_ja.html" class="lang-switch">🇯🇵 日本語版</a>
+  </div>
+  <div class="header-bottom" id="header-bottom" style="display:none">
+    <span id="timer-display">60:00</span>
+    <div class="progress-wrap">
+      <div class="progress-label">Progress</div>
+      <div id="progress-bar-outer"><div id="progress-bar-inner"></div></div>
+    </div>
+    <span class="answered-count" id="answered-count">0 / 30 answered</span>
+  </div>
+</header>
+
+<div class="exam-container">
+  <aside class="sidebar" id="sidebar" style="display:none">
+    <div class="sidebar-title">Question Navigator</div>
+    <div class="q-grid" id="q-grid"></div>
+    <div class="sidebar-stats">
+      <div class="stat-row"><span class="label">Answered</span><span class="value" id="stat-answered">0</span></div>
+      <div class="stat-row"><span class="label">Remaining</span><span class="value" id="stat-unanswered">30</span></div>
+      <div class="stat-row"><span class="label">Current</span><span class="value" id="stat-current">—</span></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- REGISTRATION -->
+    <div id="reg-screen">
+      <div class="reg-card">
+        <div class="reg-card-header">
+          <img src="LOGO_DoA.png" alt="DoA" class="reg-logo">
+          <div class="reg-header-text">
+            <h2>Candidate Registration</h2>
+            <p>পরীক্ষার্থীর তথ্য — Please complete all fields before starting</p>
+          </div>
+        </div>
+        <div class="reg-form">
+          <div class="reg-notice">
+            <strong>Notice:</strong> Results are recorded for training and research purposes only.
+            Scores have <strong>absolutely no bearing</strong> on promotions, demotions or professional assessments of any kind.
+            Information is used solely for aggregate statistical analysis.<br>
+            <span style="color:var(--pri);font-size:.78rem">★ All fields are required. You cannot proceed without completing them.</span>
+          </div>
+
+          <div class="form-row">
+            <span class="form-label-bn">নাম <span class="req-star">★</span></span>
+            <span class="form-label-sub">Full Name — required</span>
+            <input type="text" class="form-input" id="f-name" placeholder="Enter your full name">
+          </div>
+
+          <div class="form-grid">
+            <div class="form-row">
+              <span class="form-label-bn">পদবী <span class="req-star">★</span></span>
+              <span class="form-label-sub">Designation — required</span>
+              <input type="text" class="form-input" id="f-designation" placeholder="e.g. Senior Architect">
+            </div>
+            <div class="form-row">
+              <span class="form-label-bn">সার্কেল/বিভাগ/শাখা <span class="req-star">★</span></span>
+              <span class="form-label-sub">Circle / Division / Branch — required</span>
+              <input type="text" class="form-input" id="f-circle" placeholder="e.g. Circle-1, Division-1">
+            </div>
+          </div>
+
+          <div id="reg-error" style="display:none;background:var(--wrong-bg);color:var(--wrong);font-size:.8rem;padding:.6rem .9rem;border-radius:var(--r);margin-bottom:1rem;border:1px solid #e8b0b0">
+            ⚠ Please complete all required fields: Name, Designation, and Circle/Division/Branch.
+          </div>
+          <button class="reg-btn" onclick="proceedToCover()">Next → Proceed to Examination</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COVER -->
+    <div id="cover-screen">
+      <div class="cover-badge">🏛 Official DoA Examination — Based on Japanese Architect Exam Format</div>
+      <h1 class="cover-title">BNBC 2020<br>Building Regulations<br>Examination</h1>
+      <p class="cover-sub">Bangladesh National Building Code 2020 — For DoA Registered Architects</p>
+      <div class="cover-grid">
+        <div class="cover-card"><div class="icon">📋</div><div class="val">30</div><div class="lbl">Questions</div></div>
+        <div class="cover-card"><div class="icon">⏱</div><div class="val">60</div><div class="lbl">Minutes</div></div>
+        <div class="cover-card"><div class="icon">📖</div><div class="val">All</div><div class="lbl">Explained</div></div>
+      </div>
+      <div class="cover-notice">
+        <strong>Instructions to Candidates</strong><br>
+        · For each question, select ONE answer as directed (Most Correct or Most Inappropriate).<br>
+        · The 60-minute countdown begins when you click Start.<br>
+        · You may change your answers at any time before final submission.<br>
+        · Detailed explanations and BSL comparisons are displayed after submission.
+      </div>
+      <button class="start-btn" onclick="startExam()">▶ Start Examination</button>
+    </div>
+
+    <!-- EXAM -->
+    <div id="exam-screen">
+      <div id="questions-container"></div>
+      <button class="submit-btn" onclick="submitExam()">📤 Submit Examination</button>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result-screen">
+      <div class="result-hero" id="result-hero"></div>
+      <div class="result-registrant" id="result-registrant"></div>
+      <div class="cat-results">
+        <div class="cat-results-title">📊 Score Breakdown by Part</div>
+        <div id="cat-breakdown"></div>
+      </div>
+      <div class="result-actions">
+        <button class="ra-btn primary" onclick="reviewAnswers()">📖 Review All Explanations</button>
+        <button class="ra-btn secondary" onclick="restartExam()">🔄 Retake Exam</button>
+      </div>
+      <div id="review-area" style="display:none;margin-top:2rem"></div>
+    </div>
+  </main>
+</div>
+<script>
+const QUESTIONS = [
+  {
+    id:1, part:"Part I, Chapter 1", theme:"Purpose & Applicability",
+    instruction:"Select the MOST INAPPROPRIATE statement",
+    text:"Which of the following statements regarding the purpose and application of BNBC 2020 is MOST INAPPROPRIATE?",
+    options:[
+      "BNBC 2020 is called the Bangladesh National Building Code 2020 and shall come into force immediately upon enactment.",
+      "The purpose of this Code is to establish minimum standards for design, construction, materials quality, use, location, and maintenance of all buildings in Bangladesh, safeguarding life, health, property and public welfare within achievable limits.",
+      "The installation and use of equipment, services and appurtenances connected or attached to buildings are also regulated under this Code to achieve its purpose.",
+      "The provisions of BNBC 2020 apply to all buildings in Bangladesh; however, for existing buildings, the Code applies only to parts that undergo addition, alteration, or change of use after enactment — parts remaining unchanged are exempt."
+    ],
+    answer:3,
+    explanation:{
+      verdict:"Choice 4 is INCORRECT.",
+      reason:"No such blanket exemption for unchanged portions of existing buildings exists in Part I. Part IX comprehensively governs existing buildings; the only exemption under Part IX is for buildings of historical/architectural value identified by designated authorities (Sec 1.2.1). The statement fabricates a convenient but legally non-existent exemption rule.",
+      ref:"BNBC 2020 Part I, Ch.1, Clause 1(2) / Part IX, Ch.1, Sec 1.2.1",
+      bsl:"Japan's Building Standards Law Article 3 provides an 'existing non-conforming building' system where buildings lawfully constructed before a law change may continue under previous standards in certain cases. BNBC lacks an equivalent systematic 'grandfather clause,' meaning existing buildings are generally subject to the full Code when modified."
+    }
+  },
+  {
+    id:2, part:"Part I, Chapter 2", theme:"Definitions",
+    instruction:"Select the MOST INAPPROPRIATE statement",
+    text:"Which of the following statements regarding definitions in BNBC 2020 is MOST INAPPROPRIATE?",
+    options:[
+      "A 'High Rise Building' is any building which is more than 10 storeys or 33 m high from reference datum; appurtenances such as overhead water tanks, machine rooms and communication towers are not considered in determining the height.",
+      "A 'Basement' is a floor of a building more than 50 percent of which is situated at a depth of 1 m or more below the crown of the main entry road.",
+      "An 'Architect' is a person who holds a Bachelor Degree in Architecture and is a member of the Institute of Architects, Bangladesh (IAB) — the definition is not limited to those with postgraduate degrees.",
+      "The 'Building Official' must be at least an architect, a civil engineer or a town planner, and a person without such qualifications cannot function as Building Official under any circumstances, even if nominated by a higher authority."
+    ],
+    answer:3,
+    explanation:{
+      verdict:"Choice 4 is INCORRECT.",
+      reason:"Sec 16 (Part II, Ch.2) sets the minimum qualification as 'at least an architect, a civil engineer or a town planner in addition to fulfilling any other requirement of the Authority.' The Authority retains the power to set additional requirements, and Sec 14(5) allows delegation of specified duties and powers to designated employees. The absolute 'no exceptions' claim overstates the rigidity of the provision.",
+      ref:"BNBC 2020 Part II, Ch.2, Sec 16; Sec 14(5)",
+      bsl:"Japan's Building Standards Law requires Building Officials (kenchiku shuji) to pass a national examination after qualifying as a Grade-1 Architect, a stricter credential-based system compared to BNBC's experience-based qualification framework."
+    }
+  },
+  {
+    id:3, part:"Part II, Chapter 2", theme:"Constitution of BBRA",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding the Bangladesh Building Regulatory Authority (BBRA) and Building Officials is MOST CORRECT?",
+    options:[
+      "The BBRA shall consist of 7 members appointed by the Government for a term of 5 years.",
+      "The head office of the BBRA shall be located in Chittagong.",
+      "The BBRA shall consist of 5 members comprising a civil engineer, an architect, a planner, a legal practitioner and a civil service professional — all with 30 years of experience — and the Government shall nominate one of them as Chairman.",
+      "A designated employee acting on behalf of the Building Official may exercise the same powers, but must obtain prior BBRA Chairman approval for each exercise of such powers."
+    ],
+    answer:2,
+    explanation:{
+      verdict:"Choice 3 is CORRECT.",
+      reason:"Sec 12(1) lists the 5 members with their respective 30-year experience requirements: (a) civil engineer, (b) architect, (c) planner, (d) legal practitioner or judge-equivalent, and (e) Bangladesh Civil Service professional. Sec 12(3) states the Government nominates one as Chairman. Choice 1 is wrong (7 members and 5 years are both incorrect; correct: 5 members, 3-year term). Choice 2 is wrong (head office is in Dhaka, not Chittagong). Choice 4 fabricates a prior-approval requirement.",
+      ref:"BNBC 2020 Part II, Ch.2, Sec 11; Sec 12(1)(2)(3)",
+      bsl:"Japan's building administration is headed by the Mayor/Governor as the designated administrative authority (tokutei gyosei cho), with building officials (kenchiku shuji) acting on their behalf. BBRA's five-member multi-disciplinary commission model differs from Japan's government-official-centered system."
+    }
+  },
+  {
+    id:4, part:"Part II, Chapter 3", theme:"Permit Validity & Exemptions",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding permit validity periods and permit exemptions is MOST CORRECT?",
+    options:[
+      "A Building Permit is valid for 24 months from the date of issuance, unless construction up to plinth level has been completed.",
+      "If a building permitted before adoption of this Code is not completed within 3 years from the date of issuance of such permit, the permit shall be deemed to have lapsed and fresh permit shall be required under this Code.",
+      "Construction of a solid boundary wall less than 2.75 m in height is an exempted work not requiring a permit under BNBC 2020.",
+      "If the Building Official fails to notify approval or refusal within 15 days of receiving a correct and complete Building Permit application, the application is deemed approved."
+    ],
+    answer:1,
+    explanation:{
+      verdict:"Choice 2 is CORRECT.",
+      reason:"Sec 3.2.2 explicitly states: 'If permit for a building obtained before adoption of this Code is not completed within three years from the date of issuance of such permit, the said permit shall be deemed to have lapsed and fresh permit shall be necessary.' Choice 1 is wrong (Building Permit validity is 36 months, not 24 — 24 months applies to Land Use Certificate and Large/Specialized Project Permit). Choice 3 is wrong (solid boundary walls under 1.5 m are exempt; 2.75 m applies to open/grill boundary walls). Choice 4 is wrong (Building Permit processing limit is 45 days, not 15 — 15 days applies to Land Use Certificate and Occupancy Certificate).",
+      ref:"BNBC 2020 Part II, Ch.3, Sec 3.2.1; Sec 3.2.2; Table 2.3.2",
+      bsl:"Japan's Building Standards Law prescribes specific processing timeframes for building confirmation (typically 35–70 days depending on the structure). BNBC's 'deemed approval' provision — triggered by the applicant notifying the Building Official of inaction — provides a procedural remedy not directly mirrored in Japanese law."
+    }
+  },
+  {
+    id:5, part:"Part III, Chapter 1", theme:"Ceiling Heights & Room Dimensions",
+    instruction:"Select the MOST INAPPROPRIATE statement",
+    text:"Which of the following statements regarding ceiling heights and room dimensions is MOST INAPPROPRIATE?",
+    options:[
+      "Habitable rooms (excluding kitchens, store rooms, utility rooms and garages) in non-air-conditioned residential, business and mercantile buildings must have a minimum ceiling height of 2.75 m; up to one-third of the floor area may have a minimum of 2.44 m.",
+      "For air-conditioned rooms in residential, business and mercantile buildings, the minimum ceiling height is 2.44 m, and the minimum clear headroom under ducts and false ceilings must also be 2.44 m.",
+      "Educational, institutional, healthcare and assembly occupancies in non-air-conditioned buildings must have a minimum ceiling height of 3.0 m; for air-conditioned buildings the minimum is 2.6 m.",
+      "Industrial, storage and hazardous occupancies in non-air-conditioned buildings must have a minimum ceiling height of 3.5 m; for air-conditioned buildings the minimum is 2.6 m."
+    ],
+    answer:3,
+    explanation:{
+      verdict:"Choice 4 is INCORRECT.",
+      reason:"Per Table 3.1.9, Industrial/Storage/Hazardous occupancies require: non-AC = 3.5 m (correct), AC = 3.0 m (not 2.6 m). The 2.6 m figure applies to Educational/Institutional/Healthcare/Assembly occupancies in air-conditioned buildings (the row above in Table 3.1.9). This is a classic 'table row confusion' trap.",
+      ref:"BNBC 2020 Part III, Ch.1, Sec 1.14.2.1(c), Table 3.1.9",
+      bsl:"Japan's Building Standards Law Enforcement Order Article 21 sets a minimum ceiling height of 2.1 m for habitable rooms — a much lower baseline than BNBC's 2.75 m (residential) to 3.5 m (industrial). Bangladesh's higher standards reflect the hot, humid climate requiring better natural ventilation."
+    }
+  },
+  {
+    id:6, part:"Part III, Chapter 1", theme:"Height Limitations & Open Spaces",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding building height limitations and open space requirements is MOST CORRECT?",
+    options:[
+      "For Type I-C construction, the maximum permissible height is 6 storeys or 20 m when the value of 2×(front road width + front open space) is not less than 13.6 m.",
+      "For Type I-D/I-E (Group I) and all Group II construction types, the maximum permissible height is 3 storeys or 11 m when 2×(front road + front open space) ≥ 13.6 m; unprotected types (I-E, II-C, II-E) are limited to 1 storey or 8 m.",
+      "The total open area for plots on which educational, institutional or healthcare buildings are erected must not be less than 33 percent of the plot area.",
+      "For plots with front road width of 23 m or more, there is no height restriction for residential buildings of Type I-A or I-B construction — but this exemption does NOT extend to business or mercantile buildings."
+    ],
+    answer:1,
+    explanation:{
+      verdict:"Choice 2 is CORRECT.",
+      reason:"Sec 1.9.2.4 and Table 3.1.7 Note (*) precisely confirm this. Choice 1 is wrong (Type I-C maximum is 4 storeys/14 m per Sec 1.9.2.3, not 6 storeys/20 m). Choice 3 is wrong (educational/institutional/healthcare requires 50% minimum open space per Sec 1.8.3; 33% is for other occupancies per Sec 1.8.4). Choice 4 is wrong — the no-height-restriction provision for 23 m+ road width extends to 'residential and business and mercantile buildings' (Sec 1.9.2.2), not residential only.",
+      ref:"BNBC 2020 Part III, Ch.1, Sec 1.9.2.4; Table 3.1.7 Note(*); Sec 1.8.3; Sec 1.9.2.2",
+      bsl:"Japan's Building Standards Law Article 56 (road setback restrictions) and Article 55 (building-to-floor ratio) regulate height through different mechanisms. BNBC's '2×(road width + front open space)' formula is conceptually similar to Japan's road slope restrictions but uses a different numerical framework."
+    }
+  },
+  {
+    id:7, part:"Part III, Chapter 2", theme:"Occupancy Classification",
+    instruction:"Select the MOST INAPPROPRIATE statement",
+    text:"Which of the following statements regarding occupancy classification is MOST INAPPROPRIATE?",
+    options:[
+      "A facility providing care, recreation and education to more than six children not yet of school age shall be classified as Occupancy B3 (Pre-School Facilities).",
+      "A hotel providing sleeping, living and bathroom facilities for hire to adults on a transient or permanent basis shall be classified as Occupancy A5 (Hotels and Lodging Houses) regardless of whether cooking facilities are provided.",
+      "Occupancy L (Utilities), when incidental to any other occupancy including Occupancy J (Hazardous), shall be considered as non-separated use of the main occupancy, with no special safety measures required.",
+      "Classification of any occupancy not specifically mentioned in Table 3.2.6 (A-Z list) shall be determined by the Board of Appeals, considering life safety and fire hazard."
+    ],
+    answer:2,
+    explanation:{
+      verdict:"Choice 3 is INCORRECT.",
+      reason:"Sec 2.1.2 states: 'Utilities under Occupancy L is incidental to operation in all other type of occupancy EXCEPT Occupancy J shall be considered as non-separated use.' The exception for Occupancy J is removed in this choice. Additionally, the claim that 'no special safety measures are required' is wrong — the Code explicitly states 'shall be taken special safety measure as per provision of this Code.' This choice contains two separate errors.",
+      ref:"BNBC 2020 Part III, Ch.2, Sec 2.1.2",
+      bsl:"Japan's Building Standards Law Enforcement Order Article 112 (compartmentation for different occupancies) applies stricter compartmentation requirements when hazardous uses are combined with other occupancies. BNBC's absolute prohibition on combining Occupancy J with any other occupancy (including Utility L) reflects a similar protective philosophy."
+    }
+  },
+  {
+    id:8, part:"Part III, Chapter 3", theme:"Construction Types Based on Fire Resistance",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding construction type classification based on fire resistance is MOST CORRECT?",
+    options:[
+      "Construction Type I-A includes buildings in which the bearing walls and major structural elements generally have a 3-hour fire-resistance rating.",
+      "All buildings exceeding 33 m in height shall be constructed with non-combustible materials.",
+      "In Group II (Combustible), Type II-A is classified as Unprotected Wood Frame construction.",
+      "When a construction type superior to that required by the Code is utilized, it may be designated as the higher type even if not all requirements of that higher type are fully met."
+    ],
+    answer:1,
+    explanation:{
+      verdict:"Choice 2 is CORRECT.",
+      reason:"Sec 3.1.1 explicitly states: 'Buildings having a height of more than 33 m shall be constructed with non-combustible materials.' Choice 1 is wrong (Type I-A requires 4-hour fire resistance; 3-hour is Type I-B). Choice 3 is wrong (Type II-A = Heavy Timber; Unprotected Wood Frame = Type II-E). Choice 4 is wrong — Sec 3.1.1 states that if not all higher-type requirements are met, 'the designated construction type shall be that of the lesser classification.'",
+      ref:"BNBC 2020 Part III, Ch.3, Sec 3.1.1",
+      bsl:"Japan requires fire-resistant construction for buildings exceeding 31 m under Building Standards Law Article 21. BNBC's 33 m threshold differs from Japan's 31 m — a common source of error for Japanese-trained architects practicing under BNBC."
+    }
+  },
+  {
+    id:9, part:"Part III, Chapter 4", theme:"Energy Efficiency & Renewable Energy",
+    instruction:"Select the MOST INAPPROPRIATE statement",
+    text:"Which of the following statements regarding energy efficiency and sustainability requirements is MOST INAPPROPRIATE?",
+    options:[
+      "At least 50 percent of horizontal exposed roof slabs of Occupancy B, C, D and E buildings shall have a green roofing system with a growing medium (soil) of minimum 300 mm depth.",
+      "For mechanically ventilated and cooled buildings (excluding hazardous and storage), frequently occupied areas shall have openable windows with an openable area exceeding 4% of floor area.",
+      "Buildings of Occupancy A (Residential) must power 5% of the total electrical load from renewable sources; all buildings of occupancies other than A must power 3% of lighting and fan loads from renewables.",
+      "Escalators in buildings of all occupancies must be equipped with either reduced-speed control (activating after max 3 minutes of inactivity) or use-on-demand shutdown (activating after max 15 minutes of inactivity)."
+    ],
+    answer:2,
+    explanation:{
+      verdict:"Choice 3 is INCORRECT.",
+      reason:"Sec 4.5.6.1 and 4.5.6.2 specify the OPPOSITE percentages: Occupancy A (Residential) must power 3% of total electrical load from renewables, while all occupancies other than A must power 5% of lighting and fan loads. The choice has the values for A and non-A reversed. Note that 'A uses less so it gets a lower %' is the intuitive — but wrong — assumption.",
+      ref:"BNBC 2020 Part III, Ch.4, Sec 4.5.6.1 & 4.5.6.2",
+      bsl:"Japan's Building Energy Efficiency Act (2021 revision) mandates ZEB (Net Zero Energy Building) and ZEH (Net Zero Energy House) compliance at different thresholds by building type and size. BNBC's explicit occupancy-differentiated renewable energy percentage targets are a more direct regulatory approach."
+    }
+  },
+  {
+    id:10, part:"Part IV, Chapter 1", theme:"General Fire Protection Provisions",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding general fire protection provisions is MOST CORRECT?",
+    options:[
+      "Fire protection design shall assume that fires may originate simultaneously from multiple sources within the same space.",
+      "'Assembly' refers to a building or portion used for gathering of 50 or more persons for deliberation, worship, entertainment, eating, awaiting transportation or similar uses — including special amusement buildings regardless of occupant load.",
+      "Occupancy J (Hazardous) may be combined with any other occupancy classification as either mixed or separated occupancy under this Code.",
+      "Repair or alteration works within a building are not prohibited, provided the existing means of egress and fire protection system are continuously maintained or equivalent alternative safety measures are in place throughout the project."
+    ],
+    answer:3,
+    explanation:{
+      verdict:"Choice 4 is CORRECT.",
+      reason:"Part IV, Ch.3, Sec 3.1 confirms this. Choice 1 is wrong (Sec 3.3.1(b) states 'More than one space or source of fire at the same time shall NOT be considered' — designs assume a single fire source). Choice 3 is wrong (Part IV, Ch.2, Sec 2.4 states 'Hazardous occupancy J shall not be allowed as mixed or separated occupancy with any other occupancy classification').",
+      ref:"BNBC 2020 Part IV, Ch.3, Sec 3.1 / Part IV, Ch.2, Sec 2.4",
+      bsl:"Japan's Building Standards Law Article 86-7 (additions and alterations to existing non-conforming buildings) permits modifications subject to maintaining existing egress and fire safety at the same or better level. BNBC's provision reflects the same philosophy: continuity of safety is a prerequisite, not a recommendation."
+    }
+  },
+  {
+    id:11, part:"Part IV, Chapter 2", theme:"Mixed Occupancy & Fire Zones",
+    instruction:"Select the MOST INAPPROPRIATE statement",
+    text:"Which of the following statements regarding mixed occupancy and Fire Zones is MOST INAPPROPRIATE?",
+    options:[
+      "When two or more occupancy types are amalgamated in a floor or building, it is designated as Mixed Occupancy and shall be allowed as per Part 3's A-Z list and this Code.",
+      "Hazardous Occupancy J shall not be allowed as mixed or separated occupancy with any other occupancy classification.",
+      "Separated Occupancy refers to two or more occupancy types within a floor or building separated as per Table 3.2.1; fire safety and egress requirements apply independently to each occupancy.",
+      "'Fire Zones' in this Code refer to internal compartments within a building, not area-wide zoning designations that divide a city or township into distinct zones."
+    ],
+    answer:3,
+    explanation:{
+      verdict:"Choice 4 is INCORRECT.",
+      reason:"BNBC Part IV, Ch.2, Sec 2.3 defines Fire Zones as 'distinct areas' into which 'the development areas of a city, township or municipality or union shall be divided' based on inherent fire hazards and desired safety levels. Fire Zones are city-level zoning designations — the opposite of internal building compartments. This is analogous to Japan's 'fire prevention districts' (bouka chiiki), not to fire compartmentation within buildings.",
+      ref:"BNBC 2020 Part IV, Ch.2, Sec 2.3",
+      bsl:"Japan's Building Standards Law Articles 61–62 establish fire prevention districts (bouka chiiki) and quasi-fire prevention districts (jun bouka chiiki) as urban planning area designations — the direct equivalent of BNBC's Fire Zones. These are distinct from fire compartmentation (Enforcement Order Article 112), which operates at the building level."
+    }
+  },
+  {
+    id:12, part:"Part IV, Chapter 3", theme:"Means of Egress: Occupant Load & Stair Width",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding the design of means of egress is MOST CORRECT?",
+    options:[
+      "Lifts, escalators and moving walks shall not be regarded as components of the means of egress system under any circumstances whatsoever.",
+      "Where occupant load exceeds 50, exit doors must swing in the direction of travel; the swinging must not constrict the corridor to less than 0.9 m.",
+      "In assembly, educational and institutional buildings, revolving doors of ≥2.7 m minimum diameter may be used as exits, each credited for up to 100 persons.",
+      "Exit stairways for Occupancy A3 (Apartments) must have a minimum width of 1,120 mm; for Occupancy D (Hospital) patient areas the minimum is 2,235 mm."
+    ],
+    answer:3,
+    explanation:{
+      verdict:"Choice 4 is CORRECT.",
+      reason:"Table 4.3.6 exactly specifies these widths. Choice 1 is wrong — Sec 3.2.3 provides that lifts/escalators 'when designed and installed for safe operation during fire SHALL be included as components of means of egress.' Choice 3 is doubly wrong: Sec 3.9.7 prohibits revolving doors as exits in assembly, educational and institutional buildings; and where permitted elsewhere, the credit limit per door is 50 persons (not 100).",
+      ref:"BNBC 2020 Part IV, Ch.3, Table 4.3.6; Sec 3.2.3; Sec 3.9.7",
+      bsl:"Japan's Building Standards Law Enforcement Order Articles 23 (stair dimensions) and 119 (corridor widths) set use-specific minimum dimensions. Hospital corridor width in Japan (Article 119) is ≥1.8 m, while BNBC requires a larger 2,235 mm minimum for hospital patient-area exit stairways."
+    }
+  },
+  {
+    id:13, part:"Part IV, Chapter 3", theme:"Exit Doors & Corridors",
+    instruction:"Select the MOST INAPPROPRIATE statement",
+    text:"Which of the following statements regarding exit doors and corridors is MOST INAPPROPRIATE?",
+    options:[
+      "All exit doors shall be not less than 1 m in width and 2 m in height; sliding doors and hanging doors shall not be used as means of exit.",
+      "All exit corridors and passageways shall have a fire resistance rating of 1 hour or more; protective openings leading to exits shall have a fire resistance rating of at least 20 minutes.",
+      "The minimum ceiling height of corridors and passageways used as means of egress shall not be less than 2.4 m.",
+      "In the means of egress, walking surface slopes exceeding 1 in 20 require ramps or stairs throughout; abrupt changes exceeding 60 mm but not more than 130 mm shall be beveled at 1 in 2; and changes of 530 mm or more shall require a ramp or stairway."
+    ],
+    answer:3,
+    explanation:{
+      verdict:"Choice 4 is INCORRECT (imprecise).",
+      reason:"Sec 3.3.5(f) states that the slope of walking surfaces 'shall not be steeper than 1 in 20' — it does not make the sweeping statement that all slopes exceeding 1 in 20 require ramps or stairs 'throughout.' The actual provision requiring ramps or stairs is Sec 3.3.5(d) for changes of 530 mm or more. The bevel requirement for 60–130 mm changes is correct per Sec 3.3.5(a). The choice conflates multiple sub-clauses in a way that misrepresents the Code's structure.",
+      ref:"BNBC 2020 Part IV, Ch.3, Sec 3.3.5",
+      bsl:"Japan's Building Standards Law Enforcement Order Articles 24–26 specify stair and ramp requirements with precise numerical thresholds. BNBC's Sec 3.3.5 uses multiple thresholds (60 mm, 130 mm, 530 mm) that must be read carefully and in sequence to understand the applicable requirement at each level of height change."
+    }
+  },
+  {
+    id:14, part:"Part IV, Chapter 5", theme:"Fire Detection & Extinguishing Systems",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding fire detection and extinguishing system requirements is MOST CORRECT?",
+    options:[
+      "The installation of fire detection and extinguishing equipment under Part IV Chapter 5 is prescriptive-based, with uniform specifications mandated by construction type and occupancy.",
+      "Fire protection design scenarios shall assume simultaneous fire ignition from multiple sources within the same space.",
+      "The fire detection and extinguishing requirements of this Chapter constitute minimum requirements and shall not prevent installation of higher standard equipment.",
+      "Fire protection design scenarios may be set at the designer's discretion without documentation or demonstration to the authority having jurisdiction."
+    ],
+    answer:2,
+    explanation:{
+      verdict:"Choice 3 is CORRECT.",
+      reason:"Sec 5.1 states: 'Provisions of this Chapter shall be considered as minimum requirement and shall not be intended to prevent additional installation of higher standard of equipment.' Choice 1 is wrong (Sec 5.1 explicitly states the system is 'performance based'). Choice 2 is wrong (Sec 3.3.1(b): 'More than one space or source of fire at the same time shall NOT be considered'). Choice 4 is wrong (Sec 5.1.1(c) requires each design scenario to be 'documented and demonstrated to the satisfaction of the authorities having jurisdiction').",
+      ref:"BNBC 2020 Part IV, Ch.5, Sec 5.1; Sec 5.1.1(c)",
+      bsl:"Japan's Fire Services Act mandates prescriptive installation requirements for sprinklers, detectors and extinguishers by occupancy and floor area. BNBC's performance-based approach under Part IV is more flexible but places greater responsibility on the design team to document and prove equivalency."
+    }
+  },
+  {
+    id:15, part:"Part V, Chapter 1", theme:"Building Materials: Scope & Definitions",
+    instruction:"Select the MOST INAPPROPRIATE statement",
+    text:"Which of the following statements regarding the scope and definitions of building materials is MOST INAPPROPRIATE?",
+    options:[
+      "The material standards in Part V are intended to be supplemented and/or replaced by BDS standards as they become available, and the latest version of applicable standards shall be applied as far as practicable.",
+      "'Lightweight Aggregate' is defined as aggregate with a dry, loose weight of 11.25 kN/m³ or less.",
+      "Where a definition in Part V conflicts with a definition in Part 1, the definition in Part 1 shall prevail for the interpretation of Part V's provisions.",
+      "'Admixture' is material other than water, aggregate or hydraulic cement used as an ingredient of concrete and added before or during mixing to modify its properties."
+    ],
+    answer:2,
+    explanation:{
+      verdict:"Choice 3 is INCORRECT.",
+      reason:"Part V, Ch.1, Sec 1.2 (opening paragraph) states: 'In case of any conflict or contradiction between a definition given in this Section and that in Part 1, the meaning provided in this Part shall govern for interpretation of the provisions of this Part.' It is the PART V definition that prevails — the opposite of what Choice 3 claims. Each Part in BNBC contains an autonomy clause giving its own definitions precedence over Part 1 when conflicts arise.",
+      ref:"BNBC 2020 Part V, Ch.1, Sec 1.2 (opening paragraph)",
+      bsl:"In Japan's Building Standards Law, definitions established in higher-order legal instruments (the Law itself, then Enforcement Order, then Ministerial Notifications) generally prevail. BNBC's intra-Code 'this Part prevails' approach is unusual from a Japanese legal-hierarchy perspective but is consistent throughout all Parts of BNBC."
+    }
+  },
+  {
+    id:16, part:"Part V, Chapter 2", theme:"Building Materials: Testing & Approval",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding material testing and approval is MOST CORRECT?",
+    options:[
+      "Use of reclaimed materials requires both special Building Official approval and third-party certification in addition to meeting the same standards as new materials.",
+      "Building Official approval for new or alternative materials may be given orally, with written documentation recommended but not legally required.",
+      "When BDS does not specify test methods for a material, testing must conform exclusively to international standards such as ISO; the Building Official has no authority to determine test procedures independently.",
+      "Material tests shall follow standard methods issued by BSTI (Bangladesh Standards and Testing Institution); when BDS is absent, the Building Official has authority to determine test procedures, and tests must be conducted in recognized laboratories acceptable to the Building Official."
+    ],
+    answer:3,
+    explanation:{
+      verdict:"Choice 4 is CORRECT.",
+      reason:"This precisely mirrors Sec 2.1.4. Choice 1 is wrong (Sec 2.1.2 states reclaimed materials are 'not precluded provided such materials meet the applicable requirements as for new materials' — no special approval or third-party certification is required). Choice 2 is wrong (Sec 2.1.1 requires 'Approval in writing' — oral approval is insufficient). Choice 3 is wrong (Sec 2.1.4 explicitly grants authority to the Building Official to determine test procedures when BDS is absent).",
+      ref:"BNBC 2020 Part V, Ch.2, Sec 2.1.4",
+      bsl:"Japan uses JIS (Japanese Industrial Standards) as the primary materials standard under Building Standards Law Article 37. The absence of a comprehensive BDS for many modern materials in Bangladesh means that the Building Official's role in determining test procedures is a critical practical provision that has no direct Japanese equivalent."
+    }
+  },
+  {
+    id:17, part:"Part VI, Chapter 2", theme:"Live Load Reduction",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding the reduction of live loads is MOST CORRECT?",
+    options:[
+      "Live loads for cyclone shelters shall generally not be reduced, but an exception permits a 20% reduction for members supporting two or more floors.",
+      "Heavy live loads exceeding 4.80 kN/m² shall not be reduced under any circumstances whatsoever.",
+      "The reduced live load L shall not be less than 0.50 L₀ for members supporting one floor, and not less than 0.40 L₀ for members supporting two or more floors.",
+      "In public assembly occupancies, live load reduction is permitted when the design live load is 4.80 kN/m² or less, since it does not exceed the heavy live load threshold."
+    ],
+    answer:2,
+    explanation:{
+      verdict:"Choice 3 is CORRECT.",
+      reason:"Sec 2.3.13.1 (Eq. 6.2.1) precisely states these lower bounds. Choice 1 is wrong — Sec 2.3.13.4(b) provides an ABSOLUTE prohibition with NO exceptions for cyclone shelters (unlike heavy live loads and car garages which allow a 20% exception for 2+ floor members). Choice 2 is wrong — Sec 2.3.13.2 has an explicit exception: 'Live loads for members supporting two or more floors may be reduced by 20 percent.' Choice 4 is wrong — Sec 2.3.13.4(a) states live loads of 4.80 kN/m² or less shall NOT be reduced in public assembly occupancies.",
+      ref:"BNBC 2020 Part VI, Ch.2, Sec 2.3.13.1; Sec 2.3.13.2; Sec 2.3.13.4",
+      bsl:"Japan's Building Standards Law Enforcement Order Article 85 sets prescriptive live loads by occupancy without a code provision specifically for cyclone shelters. The absolute no-reduction rule for cyclone shelters in BNBC uniquely reflects Bangladesh's exposure to cyclonic storms, where these shelters must maintain full structural capacity during the most extreme events."
+    }
+  },
+  {
+    id:18, part:"Part VI, Chapter 2", theme:"Wind & Seismic Design Concepts",
+    instruction:"Select the MOST INAPPROPRIATE statement",
+    text:"Which of the following statements regarding basic concepts of wind and seismic design is MOST INAPPROPRIATE?",
+    options:[
+      "The Basic Wind Speed (V) is the 3-second gust speed at 10 m above the ground in Exposure B, with a return period of 50 years.",
+      "A building qualifies as a 'Low-Rise Building' only if it satisfies BOTH conditions: mean roof height h ≤ 18.3 m AND h does not exceed the least horizontal dimension.",
+      "The Design Earthquake is defined as earthquake ground motion corresponding to one-half (1/2) of the Maximum Considered Earthquake (MCE).",
+      "Cyclone Prone Regions in Bangladesh include the Sundarbans, southern parts of Barisal and Patuakhali, Hatia, Bhola, eastern parts of Chittagong and Cox's Bazar."
+    ],
+    answer:2,
+    explanation:{
+      verdict:"Choice 3 is INCORRECT.",
+      reason:"The BNBC 2020 Terminology section (Sec 2.1.3) defines the Design Earthquake as 'the earthquake ground motion considered (for normal design) as two-thirds of the corresponding Maximum Considered Earthquake (MCE).' The scaling factor is 2/3 (≈0.667), not 1/2 (=0.500). This 2/3 scaling factor, consistent with ASCE 7 philosophy, is a precise and frequently tested value.",
+      ref:"BNBC 2020 Part VI, Ch.2, Sec 2.1.3 (Design Earthquake)",
+      bsl:"Japan uses a two-level seismic design approach under Building Standards Law Enforcement Order Article 88: 'extremely rare' earthquake (Level 2, approx. equivalent to MCE) and 'rare' earthquake (Level 1). The MCE-to-design-earthquake 2/3 scaling used in BNBC is based on ASCE 7 and differs from Japan's probabilistic-based level framework."
+    }
+  },
+  {
+    id:19, part:"Part VII, Chapter 1", theme:"Constructional Responsibilities",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding constructional responsibilities and practices is MOST CORRECT?",
+    options:[
+      "The provisions of Part VII apply only to new construction and do not apply to alteration, repair, removal or demolition of existing buildings.",
+      "The provisions of Part VII nullify other Government of Bangladesh laws, regulations and safety standards; this Code's construction provisions always take precedence.",
+      "Part VII covers constructional responsibilities, material storage, construction safety, and maintenance; it applies to all construction operations: erection, alteration, repair, removal and demolition.",
+      "Where Part VII provisions differ from safety standards or statutes of local authorities or corporations, the provisions of this Code shall always prevail."
+    ],
+    answer:2,
+    explanation:{
+      verdict:"Choice 3 is CORRECT.",
+      reason:"Part VII, Ch.1, Sec 1.2 states: 'The provisions of this part shall apply to all construction operations viz. erection, alteration, repair, removal or demolition of buildings and structures.' Choices 2 and 4 are wrong — the same Section states 'Nothing herein contained shall be construed to nullify any rules, regulations, safety standards or those contained in the various act of the Government of Bangladesh.' Local and government regulations are not nullified.",
+      ref:"BNBC 2020 Part VII, Ch.1, Sec 1.2",
+      bsl:"In Japan, construction safety is primarily governed by the Industrial Safety and Health Act (rodo anzen eisei ho), separate from the Building Standards Law. BNBC's Part VII integrates construction safety alongside constructional responsibilities in a single Code framework — a more unified but potentially overlapping regulatory structure."
+    }
+  },
+  {
+    id:20, part:"Part VII, Chapter 3", theme:"Safety During Construction",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding safety during construction is MOST CORRECT?",
+    options:[
+      "All construction workers shall wear safety goggles conforming to BDS 1360 at all times during work on site.",
+      "During erection of tall buildings, a nylon safety net shall be placed around the building periphery 3 to 4 m below the working level.",
+      "Heavy excavating machinery shall be kept at a minimum distance from the trench edge equal to the depth of the trench, with no upper limit on this setback distance.",
+      "Construction sites need only provide a common toilet facility for all workers; separate provisions for men and women are not mandated."
+    ],
+    answer:1,
+    explanation:{
+      verdict:"Choice 2 is CORRECT.",
+      reason:"Sec 3.2.2 exactly states this. Choice 1 is wrong — Sec 3.2.1 specifies that safety goggles (BDS 1360) are required only for 'individuals engaged in drilling, cutting, welding and all such works which cause hazard to the eye.' It is hard hats (BDS 1265/1266) that must be worn by all workers at all times. Choice 3 is wrong — Sec 3.3.2 states 'at least equal to the depth of trench to a maximum of 6 meters' — there IS an upper cap of 6 m. Choice 4 is wrong — Sec 3.2.3 requires 'Men and women workers shall be provided with separate sanitary and washing facilities.'",
+      ref:"BNBC 2020 Part VII, Ch.3, Sec 3.2.1; Sec 3.2.2; Sec 3.2.3; Sec 3.3.2",
+      bsl:"Japan's Industrial Safety and Health Act and its Enforcement Order specify PPE requirements by work type. The BNBC approach of citing specific BDS standard numbers (1265/1266 for hard hats; 1360 for goggles) within the Code text provides more direct regulatory traceability than Japan's more general PPE provisions."
+    }
+  },
+  {
+    id:21, part:"Part VII, Chapter 4", theme:"Demolition Work",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding demolition work procedures and safety is MOST CORRECT?",
+    options:[
+      "Demolition planning and supervision may be handled by any licensed construction company; approval by an architect or structural engineer is not required.",
+      "Written notice shall be delivered to adjacent property owners at least a week before commencement of demolition; and written permission for entry to adjacent properties shall be obtained beforehand.",
+      "All public roads adjacent to a demolition site shall be closed during the demolition period, with alternative routes provided until safety is confirmed.",
+      "Use of explosives in demolition requires no special advance permit or formal notification; oral notice to adjacent occupants immediately before blasting is sufficient."
+    ],
+    answer:1,
+    explanation:{
+      verdict:"Choice 2 is CORRECT.",
+      reason:"Sec 4.1.3 precisely provides both requirements. Choice 1 is wrong — Sec 4.1.2 requires the demolition sequence to be planned by 'an Engineer-in-charge recognized by the Authority as having experience in demolition work of similar magnitude.' Choice 3 is wrong — Sec 4.1.5 states 'All public roads shall be kept open and unobstructed at all times unless unavoidable circumstances arise.' Choice 4 is wrong — Sec 4.1.4 requires written Authority permission for explosives AND prior notification to the general public and adjacent property owners.",
+      ref:"BNBC 2020 Part VII, Ch.4, Sec 4.1.3; Sec 4.1.4; Sec 4.1.5",
+      bsl:"Japan's Building Standards Law Article 15 requires demolition notification to the designated administrative body. The BNBC's 1-week advance written notice to adjacent owners is more specific than Japan's general notification requirement and reflects the dense urban fabric of Bangladeshi cities where demolition impacts neighboring properties directly."
+    }
+  },
+  {
+    id:22, part:"Part VIII, Chapter 5", theme:"Water Supply",
+    instruction:"Select the MOST INAPPROPRIATE statement",
+    text:"Which of the following statements regarding water supply is MOST INAPPROPRIATE?",
+    options:[
+      "The purpose of Chapter 5 is to provide minimum standards for the design, installation and maintenance of water supply and distribution within buildings, including guidelines for water requirements by occupancy classification.",
+      "'Back Siphonage' is the flowing back of used, contaminated or polluted water from a plumbing fixture or vessel into a water supply pipe due to reduced pressure in such a pipe.",
+      "Chapter 5 is a comprehensive regulation covering building water supply, industrial process water, municipal street washing and street hydrant requirements.",
+      "'Air Gap' is the unobstructed vertical distance through free atmosphere between the lowest opening of a water supply pipe or faucet and the flood level rim of the receptacle."
+    ],
+    answer:2,
+    explanation:{
+      verdict:"Choice 3 is INCORRECT.",
+      reason:"Sec 5.1.3 explicitly states: 'The provisions stated herein do not cover the requirements of water supply for industrial plants and process, municipal uses, viz. street washing, street hydrant, etc.' The scope is intentionally limited to building water supply — it is NOT comprehensive for municipal or industrial uses. This is one of the clearest scope-limitation provisions in all of Part VIII.",
+      ref:"BNBC 2020 Part VIII, Ch.5, Sec 5.1.3",
+      bsl:"Japan's Water Supply Act governs public water supply systems, while Building Standards Law Enforcement Order Article 129-2-5 governs building-internal water supply equipment. BNBC similarly confines Chapter 5 to building-level water supply, with municipal systems governed by separate authorities."
+    }
+  },
+  {
+    id:23, part:"Part IX, Chapter 1", theme:"Applicability to Existing Buildings",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding the applicability of Part IX to existing buildings is MOST CORRECT?",
+    options:[
+      "Part IX applies to all existing buildings in Occupancy A–M, but does NOT apply to buildings of historical or architectural value identified and classified by designated authorities; for those, Part I (Sec 1.5), Part III (Sec 1.16), and Part IX Chapter 3 apply instead.",
+      "A partial change of use of an existing building may be made without permission from the permitting authority, provided the new use remains within the same occupancy group.",
+      "When an existing building is changed to a new use group, compliance may be determined using the original use group's requirements in order to minimize retrofitting costs for the owner.",
+      "When additions or alterations are made to an existing building, the work shall not make the building less sanitary — but full compliance with current Code standards is not required for the alteration portion."
+    ],
+    answer:0,
+    explanation:{
+      verdict:"Choice 1 is CORRECT.",
+      reason:"Sec 1.2.1 precisely provides this rule and its exceptions. Choice 2 is wrong — Sec 1.2.3.1: 'No change in use of any part of an existing building shall be made without permission from the permitting authority.' No exception for same-group changes. Choice 3 is wrong — Sec 1.2.2.3: 'the provisions for the new use group in this Code shall be used to determine compliance.' Choice 4 is wrong — Sec 2.1.1.3 (Part IX, Ch.2): alteration/addition portions must conform to new-building requirements AND must not make the building less sanitary.",
+      ref:"BNBC 2020 Part IX, Ch.1, Sec 1.2.1; Sec 1.2.2.3; Sec 1.2.3.1",
+      bsl:"Japan's Building Standards Law Article 3 provides a comprehensive 'existing non-conforming' exemption system protecting buildings lawfully built under prior rules. BNBC lacks an equivalent systematic exemption, meaning existing buildings undergoing change are generally held to full current standards — a significantly more demanding requirement for building owners."
+    }
+  },
+  {
+    id:24, part:"Part IX, Chapter 2", theme:"Evaluation & Compliance of Existing Buildings",
+    instruction:"Select the MOST INAPPROPRIATE statement",
+    text:"Which of the following statements regarding evaluation and compliance of existing buildings is MOST INAPPROPRIATE?",
+    options:[
+      "Evaluation of existing buildings with proposed additions, alterations or change of use shall consider planning requirements as well as public safety and environmental sustainability.",
+      "Additions or alterations to existing buildings shall not be made if they cause the building to become unsafe or more hazardous based on fire safety, life safety, structural safety or environmental degradation.",
+      "To promote preservation of historically valuable buildings, the permitting authority may transfer development rights (TDR) to owners as compensation, in accordance with Appendix E, Part 3.",
+      "The addition or alteration portion need only meet new building requirements; the fact that existing parts of the building fall below current sanitation standards does not itself prohibit the alteration."
+    ],
+    answer:3,
+    explanation:{
+      verdict:"Choice 4 is INCORRECT.",
+      reason:"Sec 2.1.1.3 (Part IX, Ch.2) states: 'The proposed alteration or addition shall not make the building less sanitary than present.' This 'no deterioration' clause means that if the alteration would cause the building's overall sanitation level to fall below what it is currently, the work is prohibited. The claim that the existing parts' sub-standard condition is irrelevant misrepresents this provision.",
+      ref:"BNBC 2020 Part IX, Ch.2, Sec 2.1.1.3",
+      bsl:"Japan's Building Standards Law provides a '1/2 addition/alteration special provision' (Enforcement Order Article 137-2 etc.) allowing additions to existing non-conforming buildings without upgrading the whole structure, subject to size limits. BNBC's stricter 'no deterioration' baseline means even small additions trigger examination of the building's overall sanitation compliance."
+    }
+  },
+  {
+    id:25, part:"Part IX, Chapter 3", theme:"Conservation of Historically Valuable Buildings",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding conservation of historically valuable buildings is MOST CORRECT?",
+    options:[
+      "'Conservation' is the process of retaining existing buildings or groups of buildings, taking care not to alter or destroy their character or detail even when repairs or changes may be necessary, with the goal of preserving as much original fabric as possible.",
+      "'Restoration' means completely rebuilding a building with entirely new materials, retaining no elements of the original structure.",
+      "'Area Conservation' concerns only individual building conservation and does not extend to groups of buildings within historic districts or buildings abutting Heritage Streets.",
+      "In conservation activities, international treaties always prevail over national legislation when conflicts arise."
+    ],
+    answer:0,
+    explanation:{
+      verdict:"Choice 1 is CORRECT.",
+      reason:"Sec 3.2.1 defines Conservation exactly as described. Choice 2 is wrong — Sec 3.2.2 defines Restoration as restoring to original form, often including missing parts, with 'efforts made to replicate the materials and construction techniques of the original' — it is NOT 'complete rebuilding with new materials rejecting the original.' Choice 3 is wrong — Sec 3.2.3 includes buildings in historic districts AND buildings abutting Heritage Streets. Choice 4 is wrong — Sec 3.1 states international treaties and national legislation 'aim to strike a balance,' not that one automatically prevails.",
+      ref:"BNBC 2020 Part IX, Ch.3, Sec 3.2.1; Sec 3.2.2; Sec 3.2.3",
+      bsl:"Japan's Law for the Protection of Cultural Properties (bunkazai hogohō) governs designated cultural properties with separate, highly specific preservation requirements separate from the Building Standards Law. BNBC integrates conservation provisions directly within the Code (Part IX, Ch.3), reflecting an emerging rather than established conservation framework."
+    }
+  },
+  {
+    id:26, part:"Part X, Chapter 2", theme:"Outdoor Signs: Design Loads",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding outdoor signs and sign structures is MOST CORRECT?",
+    options:[
+      "For all outdoor sign structures, wind and seismic loads shall be combined and the structure shall be designed to resist the combined load effect.",
+      "All outdoor sign structures shall be designed to resist wind, seismic and other forces per Part 6 Chapter 2. However, combination of wind and seismic loads is NOT required; the loading producing higher stresses shall govern.",
+      "All materials for outdoor signs shall conform to Part 5 (Building Materials) specifications, but aesthetic elements unique to signage are exempt from material standards.",
+      "Sign structure design per Sec 2.1.2 references Part 6 Chapter 1 (General Design Requirements), but Part 7 Chapter 1 (Constructional Responsibilities and Practices) does not apply to outdoor signs."
+    ],
+    answer:1,
+    explanation:{
+      verdict:"Choice 2 is CORRECT.",
+      reason:"Sec 2.1.1 states: 'Combination of wind and seismic loads shall not be required. Loading that produces higher stresses shall be used.' Choice 1 states the opposite — that combination IS required. Choices 3 and 4 invent exemptions that do not exist in the Code (Sec 2.2 (Construction) explicitly references Part 7 Ch.1 as applicable to sign construction).",
+      ref:"BNBC 2020 Part X, Ch.2, Sec 2.1.1",
+      bsl:"Japan's Building Standards Law Enforcement Order Article 88 (structures) requires seismic and wind loads to be calculated independently, with the more severe governing the design — consistent with BNBC's approach. The explicit statement 'combination not required' in BNBC is a helpful clarification that removes potential ambiguity about whether combined load states must also be checked."
+    }
+  },
+  {
+    id:27, part:"Part X, Chapter 2", theme:"Outdoor Signs: Materials & Structure",
+    instruction:"Select the MOST INAPPROPRIATE statement",
+    text:"Which of the following statements regarding structural and material requirements for outdoor signs is MOST INAPPROPRIATE?",
+    options:[
+      "Ground signs not higher than 6 m may be constructed of combustible materials.",
+      "No combustible material other than approved plastic shall be used in the construction of electric signs.",
+      "Approved plastic sections used on wall signs shall not exceed 20 m² in area and shall be separated 1 m laterally and 2 m vertically.",
+      "Foundations for unbraced signs shall be designed to resist horizontal, vertical and overturning forces; anchors shall be designed for an effective uplift force 25% greater than required to resist overturning, and shall not be connected to an unbraced parapet wall."
+    ],
+    answer:0,
+    explanation:{
+      verdict:"Choice 1 is INCORRECT (imprecise).",
+      reason:"Sec 2.2.2 states: 'Ground signs not higher than 6 m may be constructed of any material that meets the requirements of this Code.' The key phrase is 'any material' — not 'combustible materials.' The Code imposes no combustibility restriction for 6 m or shorter ground signs; both combustible and non-combustible materials are equally acceptable. Framing this as 'combustible materials are permitted' creates a misleading implication that combustible is the specifically allowed category when in fact all compliant materials are acceptable.",
+      ref:"BNBC 2020 Part X, Ch.2, Sec 2.2.2",
+      bsl:"Japan's Outdoor Advertisement Act (Outdoor Advertisement Law and prefectural ordinances) and Building Standards Law Enforcement Order Article 138 (structures/signage) together regulate outdoor signs. BNBC's comprehensive single-Part treatment of outdoor signs provides clearer unified standards than Japan's split-jurisdiction approach."
+    }
+  },
+  {
+    id:28, part:"Part X, Chapter 2", theme:"Outdoor Signs: Type-Specific Requirements",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding specific requirements for various types of outdoor signs is MOST CORRECT?",
+    options:[
+      "Roof signs placed on roofs of combustible construction may be constructed of combustible materials regardless of height or area.",
+      "Regardless of roof construction type, roof signs may be constructed of combustible materials ONLY when not higher than 1.5 m and not exceeding 5 m² in area.",
+      "Approved plastic may only be used in electric signs when installed as part of a wall sign; no other sign type may use approved plastic in any form.",
+      "Wall signs on combustible-construction walls may use combustible materials only when they do not involve electricity; electric wall signs prohibit all combustible materials."
+    ],
+    answer:1,
+    explanation:{
+      verdict:"Choice 2 is CORRECT.",
+      reason:"Sec 2.2.2(b): 'On roofs of any type of construction, roof signs not higher than 1.5 m and not exceeding 5 m² in area may be constructed of combustible materials.' Both the 'any construction type' scope and the 1.5 m / 5 m² dual limits are precisely reflected. Choice 1 is wrong — the 'height and area' limits apply even on combustible roofs (only Sec 2.2.2(a)'s provision for combustible roofs is unlimited, but that provision requires the roof itself to be combustible construction). Choice 3 is wrong — Sec 2.2.4 allows approved plastics of unlimited area on 'any sign other than wall sign, if approved by the Authority.'",
+      ref:"BNBC 2020 Part X, Ch.2, Sec 2.2.2(a)(b); Sec 2.2.4",
+      bsl:"Japan's outdoor advertisement regulations are primarily set by prefectural ordinances, creating significant regional variation. BNBC's nationally uniform material standards for sign types (ground, wall, roof, electric) provide more predictable compliance requirements across Bangladesh's diverse development contexts."
+    }
+  },
+  {
+    id:29, part:"Part III, Chapter 1", theme:"Boundary Walls, Access Roads & Building Lines",
+    instruction:"Select the MOST CORRECT statement",
+    text:"Which of the following statements regarding plot requirements — boundary walls, fire apparatus access roads and building lines — is MOST CORRECT?",
+    options:[
+      "Solid boundary walls less than 2.75 m require no permit; open boundary walls of grill or screen less than 1.5 m require no permit.",
+      "Fire apparatus access roads shall have a minimum unobstructed carriageway width of 4.8 m and a minimum vertical clearance of 5 m.",
+      "A cantilever canopy may project into the mandatory open space provided it is at least 2.0 m above the formation level of the plot.",
+      "Below-grade boundary wall footings adjacent to a street may encroach not more than 0.3 m into street land, and shall be placed at least 1.5 m below grade."
+    ],
+    answer:1,
+    explanation:{
+      verdict:"Choices 2 and 4 both contain correct information. Choice 2 is the primary intended answer.",
+      reason:"Choice 2: Sec 1.7(b) exactly specifies 4.8 m width and 5 m vertical clearance. Choice 4 also contains correct information per Sec 1.11(a). Choice 1 is wrong — it reverses the thresholds (solid walls: under 1.5 m are exempt; open/grill walls: under 2.75 m are exempt — not the other way around). Choice 3 is wrong — the canopy clearance requirement is 'at least 2.5 m' above formation level (Sec 1.8.11.5), not 2.0 m.",
+      ref:"BNBC 2020 Part III, Ch.1, Sec 1.7(b); Sec 1.5.4.1; Sec 1.8.11.5; Sec 1.11(a)",
+      bsl:"Japan's Building Standards Law Enforcement Order Article 130-2 specifies access road requirements for fire apparatus. BNBC's 4.8 m width / 5 m clearance requirements are broadly comparable to Japanese fire service access standards but are stated as absolute minimums rather than scaling by building height, which is BNBC's simpler approach."
+    }
+  },
+  {
+    id:30, part:"Part II, Chapter 3", theme:"FAR Calculation & Professional Qualifications",
+    instruction:"Select the MOST INAPPROPRIATE statement",
+    text:"Which of the following statements regarding FAR calculation and eligible registered professionals is MOST INAPPROPRIATE?",
+    options:[
+      "For a floor to be excluded from FAR, at least two-thirds must be used exclusively for parking, and the remaining one-third for accessory uses such as plant rooms, electrical substations, security cabins, water tanks, staircases and lifts.",
+      "For Building Category IV, architectural design must be signed by an Architect with at least 8 years of experience; Civil Engineers are Not Eligible (NE) for Category IV architectural design.",
+      "For Building Category II, a Diploma Architect with at least 5 years of experience may sign architectural design documents.",
+      "For Building Category IV structural design, the signing professional must be a Civil Engineer with at least 5 years of structural design experience (4 years if holding an M.S. in Structural Engineering)."
+    ],
+    answer:3,
+    explanation:{
+      verdict:"Choice 4 is INCORRECT.",
+      reason:"Table 2.3.4 specifies the Category IV structural design requirements as: (a) Civil Engineer with structural design experience or PEng.: total 8 years, with 5 years in structural design; (b) Civil Engineer with M.S. in Structural Engineering: total 8 years, with 4 years in structural design. Choice 4 omits the critical '8 years total' requirement, stating only the structural-design-specific experience sub-requirement (5 years / 4 years). This significantly understates the actual qualification threshold.",
+      ref:"BNBC 2020 Part II, Ch.3, Table 2.3.4",
+      bsl:"Japan requires a 'Structural Design Grade-1 Architect' (kozo sekkei ikkyu kenchikushi) license for structural design of large buildings — a national examination credential beyond the Grade-1 Architect. BNBC's experience-based qualification (8 years total, 5 years structural) for Category IV structural design is a substantial requirement but relies on years of practice rather than a separate examination credential."
+    }
+  }
+];
+
+let registrant={};let answers=new Array(30).fill(null);let timerInterval=null;let secondsLeft=3600;let startTime=null;let currentQ=0;let submitted=false;
+const STORAGE_KEY='bnbc_results_v1';
+function loadResults(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch(e){return[]}}
+function saveResult(r){const a=loadResults();a.push(r);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(a))}catch(e){}}
+function proceedToCover(){
+  const name=document.getElementById('f-name').value.trim();
+  const desig=document.getElementById('f-designation').value.trim();
+  const circle=document.getElementById('f-circle').value.trim();
+  const err=document.getElementById('reg-error');
+  ['f-name','f-designation','f-circle'].forEach(id=>document.getElementById(id).classList.remove('error'));
+  if(!name||!desig||!circle){
+    err.style.display='block';
+    if(!name)document.getElementById('f-name').classList.add('error');
+    if(!desig)document.getElementById('f-designation').classList.add('error');
+    if(!circle)document.getElementById('f-circle').classList.add('error');
+    return;
+  }
+  err.style.display='none';
+  registrant={name,designation:desig,circle,lang:'en'};
+  document.getElementById('reg-screen').style.display='none';
+  document.getElementById('cover-screen').style.display='block';
+}
+function startTimer(){
+  document.getElementById('header-bottom').style.display='flex';startTime=Date.now();
+  timerInterval=setInterval(()=>{secondsLeft--;const m=Math.floor(secondsLeft/60),s=secondsLeft%60;const el=document.getElementById('timer-display');el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;if(secondsLeft<=300)el.classList.add('urgent');if(secondsLeft<=0){clearInterval(timerInterval);submitExam();}},1000);
+}
+function buildQGrid(){const grid=document.getElementById('q-grid');grid.innerHTML='';QUESTIONS.forEach((q,i)=>{const a=document.createElement('a');a.href='#q-'+(i+1);a.className='q-dot'+(answers[i]!==null?' answered':'')+(i===currentQ?' current':'');a.textContent=i+1;a.onclick=()=>{currentQ=i;updateSidebar();};grid.appendChild(a);});}
+function updateSidebar(){buildQGrid();const ans=answers.filter(a=>a!==null).length;document.getElementById('stat-answered').textContent=ans;document.getElementById('stat-unanswered').textContent=30-ans;document.getElementById('stat-current').textContent='Q'+(currentQ+1);document.getElementById('answered-count').textContent=`${ans} / 30 answered`;document.getElementById('progress-bar-inner').style.width=(ans/30*100)+'%';}
+function buildExam(){const c=document.getElementById('questions-container');c.innerHTML='';QUESTIONS.forEach((q,qi)=>{const block=document.createElement('div');block.className='question-block';block.id='q-'+(qi+1);const opts=q.options.map((opt,oi)=>`<label class="option-label" id="opt-${qi}-${oi}"><input type="radio" name="q${qi}" value="${oi}" onchange="selectAnswer(${qi},${oi})"><span class="option-marker">${oi+1}</span><span class="option-text">${opt}</span></label>`).join('');block.innerHTML=`<div class="q-header"><div class="q-num">${qi+1}</div><div class="q-meta"><div class="q-part">${q.part} — ${q.theme}</div><div class="q-instruction">${q.instruction}.</div></div></div><div class="q-body"><div class="q-text">${q.text}</div><div class="options">${opts}</div><div class="explanation" id="exp-${qi}"></div></div><div class="q-nav"><button class="nav-btn" onclick="scrollToQ(${qi-1})" ${qi===0?'disabled':''}>← Previous</button><button class="nav-btn primary" onclick="scrollToQ(${qi+1})" ${qi===29?'disabled':''}>Next →</button></div>`;c.appendChild(block);});}
+function scrollToQ(qi){if(qi<0||qi>29)return;document.getElementById('q-'+(qi+1))?.scrollIntoView({behavior:'smooth',block:'start'});currentQ=qi;updateSidebar();}
+function selectAnswer(qi,oi){if(submitted)return;answers[qi]=oi;for(let i=0;i<4;i++)document.getElementById(`opt-${qi}-${i}`)?.classList.toggle('selected',i===oi);currentQ=qi;updateSidebar();}
+function startExam(){document.getElementById('cover-screen').style.display='none';document.getElementById('exam-screen').style.display='block';document.getElementById('sidebar').style.display='block';buildExam();buildQGrid();updateSidebar();startTimer();}
+function submitExam(){
+  if(submitted)return;
+  const ua=answers.filter(a=>a===null).length;
+  if(ua>0&&secondsLeft>0){if(!confirm(`You have ${ua} unanswered question(s). Submit anyway?`))return;}
+  submitted=true;clearInterval(timerInterval);
+  const tt=Math.round((Date.now()-startTime)/1000);
+  const correct=answers.filter((a,i)=>a===QUESTIONS[i].answer).length;
+  const wrong=answers.filter((a,i)=>a!==null&&a!==QUESTIONS[i].answer).length;
+  const skipped=answers.filter(a=>a===null).length;
+  const pct=Math.round(correct/30*100);
+  saveResult({id:Date.now()+'_'+Math.random().toString(36).substr(2,6),timestamp:new Date().toISOString(),...registrant,score:correct,total:30,pct,wrong,skipped,timeTaken:tt,answers:answers.map((a,i)=>({q:i+1,selected:a,correct:QUESTIONS[i].answer,isCorrect:a===QUESTIONS[i].answer}))});
+  document.getElementById('exam-screen').style.display='none';document.getElementById('result-screen').style.display='block';document.getElementById('header-bottom').style.display='none';
+  const mins=Math.floor(tt/60),secs=tt%60;
+  document.getElementById('result-hero').innerHTML=`<div class="result-score">${correct} <span style="font-size:2rem">/ 30</span></div><div class="result-pct">Score: ${pct}%</div><div class="result-thankyou">✅ Examination Complete — Thank you</div><div style="color:var(--ink-light);font-size:.8rem;margin-top:.5rem">Time taken: ${mins}m ${secs}s</div><div class="result-breakdown"><div class="rb-card c"><div class="rb-val">${correct}</div><div class="rb-lbl">Correct</div></div><div class="rb-card w"><div class="rb-val">${wrong}</div><div class="rb-lbl">Incorrect</div></div><div class="rb-card s"><div class="rb-val">${skipped}</div><div class="rb-lbl">Skipped</div></div></div>`;
+  document.getElementById('result-registrant').innerHTML=`<h3>Candidate Information</h3><div class="rr-grid"><div class="rr-item"><div class="rr-label">নাম</div><div class="rr-val">${registrant.name}</div></div><div class="rr-item"><div class="rr-label">পদবী</div><div class="rr-val">${registrant.designation}</div></div><div class="rr-item" style="grid-column:1/-1"><div class="rr-label">সার্কেল/বিভাগ/শাখা</div><div class="rr-val">${registrant.circle}</div></div></div>`;
+  const parts=[{label:'Part I',qs:[0,1]},{label:'Part II',qs:[2,3,29]},{label:'Part III',qs:[4,5,6,7,8,28]},{label:'Part IV',qs:[9,10,11,12,13]},{label:'Part V',qs:[14,15]},{label:'Part VI',qs:[16,17]},{label:'Part VII',qs:[18,19,20]},{label:'Part VIII',qs:[21]},{label:'Part IX',qs:[22,23,24]},{label:'Part X',qs:[25,26,27]}];
+  document.getElementById('cat-breakdown').innerHTML=parts.map(p=>{const c=p.qs.filter(qi=>answers[qi]===QUESTIONS[qi].answer).length;const n=p.qs.length;return`<div class="cat-row"><span class="cat-label">${p.label}</span><div class="cat-bar-wrap"><div class="cat-bar" style="width:${Math.round(c/n*100)}%"></div></div><span class="cat-score">${c}/${n}</span></div>`;}).join('');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function reviewAnswers(){
+  const area=document.getElementById('review-area');area.style.display='block';area.innerHTML='<p style="text-align:center;color:var(--ink-light);font-size:.84rem;margin-bottom:1.5rem">Showing explanations for all 30 questions</p>';
+  QUESTIONS.forEach((q,qi)=>{const ua=answers[qi];const isC=ua===q.answer;const block=document.createElement('div');block.className='question-block';block.style.marginBottom='1.5rem';const opts=q.options.map((opt,oi)=>{let cls=oi===q.answer?'correct-ans':(oi===ua&&!isC?'wrong-ans':'');return`<div class="option-label ${cls}" style="cursor:default"><span class="option-marker">${oi+1}</span><span class="option-text">${opt}${oi===q.answer?' ✅':''}${oi===ua&&!isC?' ❌':''}</span></div>`;}).join('');const exp=q.explanation;const v=isC?'Correct':(ua===null?'Not Answered':'Incorrect');block.innerHTML=`<div class="q-header"><div class="q-num">${qi+1}</div><div class="q-meta"><div class="q-part">${q.part} — ${q.theme}</div><div class="q-instruction">${q.instruction}.</div></div></div><div class="q-body"><div class="q-text">${q.text}</div><div class="options">${opts}</div><div class="explanation show"><div class="exp-verdict ${isC?'correct':'wrong'}">${v} — Correct answer: Choice ${q.answer+1}</div><div class="exp-section"><div class="exp-section-title">Explanation</div><div class="exp-content">${exp.reason}</div></div><div class="exp-section"><div class="exp-section-title">Reference</div><span class="exp-ref">${exp.ref}</span></div><div class="exp-bsl">${exp.bsl}</div></div></div>`;area.appendChild(block);});
+  area.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function restartExam(){
+  if(!confirm('Restart the examination from the beginning?'))return;
+  answers=new Array(30).fill(null);submitted=false;secondsLeft=3600;currentQ=0;registrant={};clearInterval(timerInterval);
+  document.getElementById('timer-display').textContent='60:00';document.getElementById('timer-display').classList.remove('urgent');
+  document.getElementById('result-screen').style.display='none';document.getElementById('header-bottom').style.display='none';
+  ['f-name','f-designation','f-circle'].forEach(id=>{document.getElementById(id).value='';document.getElementById(id).classList.remove('error');});
+  document.getElementById('reg-error').style.display='none';document.getElementById('reg-screen').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script></body></html>

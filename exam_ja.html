@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BNBC 2020 建築法規 学科試験（日本語版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pri:       #c0292b;
+  --pri-dark:  #8b1a1a;
+  --pri-deep:  #5c0f0f;
+  --pri-light: #fdf0f0;
+  --pri-mid:   #e05050;
+  --gold:      #c8973a;
+  --gold-lite: #f0c060;
+  --cream:     #fdf8f8;
+  --ink:       #1a0808;
+  --ink-mid:   #3d2020;
+  --ink-light: #7a5555;
+  --border:    #e8d0d0;
+  --correct-bg:#e8f7ef;
+  --correct:   #0e6b40;
+  --wrong-bg:  #fdf0f0;
+  --wrong:     #b03030;
+  --skip-bg:   #f5f0e8;
+  --r: 0.45rem;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+
+/* ─── HEADER ─── */
+header{background:var(--pri-deep);color:white;position:sticky;top:0;z-index:100;box-shadow:0 3px 16px rgba(92,15,15,.45)}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.75rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.header-logo{display:flex;align-items:center;gap:.9rem}
+.header-logo img{height:2.4rem;object-fit:contain;filter:brightness(0) invert(1)}
+.header-logo .title-wrap h1{font-size:.82rem;font-weight:700;letter-spacing:.04em;color:var(--gold-lite)}
+.header-logo .title-wrap p{font-size:.68rem;color:rgba(255,255,255,.55);margin-top:.1rem}
+.lang-switch{text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.8);font-size:.72rem;padding:.3rem .8rem;border-radius:2rem;transition:all .2s;font-family:'Noto Sans JP',sans-serif}
+.lang-switch:hover{background:var(--gold);border-color:var(--gold);color:var(--pri-deep);font-weight:700}
+
+.header-bottom{display:flex;align-items:center;gap:1.5rem;padding:.45rem 1.75rem;background:var(--pri-dark)}
+#timer-display{font-family:'Source Code Pro',monospace;font-size:1.05rem;font-weight:600;color:var(--gold-lite);min-width:5.2rem}
+#timer-display.urgent{color:#ff9090;animation:pulse .8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.progress-wrap{flex:1}
+.progress-label{font-size:.66rem;color:rgba(255,255,255,.55);margin-bottom:.22rem}
+#progress-bar-outer{height:5px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+#progress-bar-inner{height:100%;background:linear-gradient(90deg,var(--pri-mid),var(--gold-lite));border-radius:3px;width:0%;transition:width .4s ease}
+.answered-count{font-size:.72rem;color:rgba(255,255,255,.7);white-space:nowrap}
+
+/* ─── LAYOUT ─── */
+.exam-container{display:grid;grid-template-columns:275px 1fr;max-width:1300px;margin:0 auto;min-height:calc(100vh - 88px)}
+
+/* ─── SIDEBAR ─── */
+.sidebar{background:white;border-right:1px solid var(--border);padding:1.4rem 1rem;position:sticky;top:88px;height:calc(100vh - 88px);overflow-y:auto}
+.sidebar-title{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.7rem;padding-bottom:.45rem;border-bottom:1px solid var(--border)}
+.q-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.32rem;margin-bottom:1.2rem}
+.q-dot{aspect-ratio:1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.67rem;font-weight:700;cursor:pointer;background:var(--cream);border:1.5px solid var(--border);color:var(--ink-light);transition:all .15s;text-decoration:none}
+.q-dot:hover{border-color:var(--pri);color:var(--pri)}
+.q-dot.answered{background:var(--pri-dark);border-color:var(--pri-dark);color:white}
+.q-dot.current{border-color:var(--gold);color:var(--gold);border-width:2px}
+.sidebar-stats{background:var(--cream);border-radius:var(--r);padding:.85rem;border:1px solid var(--border)}
+.stat-row{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;padding:.22rem 0}
+.stat-row .label{color:var(--ink-light)}.stat-row .value{font-weight:700}
+
+.main-content{padding:2rem 2.5rem}
+
+/* ─── REGISTRATION ─── */
+#reg-screen{max-width:660px;margin:0 auto}
+.reg-card{background:white;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:0 3px 16px rgba(92,15,15,.1)}
+.reg-card-header{background:linear-gradient(135deg,var(--pri-deep) 0%,var(--pri-dark) 100%);color:white;padding:1.4rem 1.75rem;display:flex;align-items:center;gap:1rem}
+.reg-logo{height:2.6rem;object-fit:contain;filter:brightness(0) invert(1);flex-shrink:0}
+.reg-header-text h2{font-size:1rem;font-weight:700;color:var(--gold-lite);margin-bottom:.2rem;font-family:'Noto Serif JP',serif}
+.reg-header-text p{font-size:.72rem;color:rgba(255,255,255,.65)}
+.reg-form{padding:1.75rem}
+.form-row{margin-bottom:1.2rem}
+.form-label-bn{font-family:'Noto Sans Bengali',sans-serif;font-size:1rem;font-weight:700;color:var(--pri-dark);display:block;margin-bottom:.15rem}
+.form-label-sub{font-size:.7rem;color:var(--ink-light);display:block;margin-bottom:.45rem}
+.req-star{color:var(--pri);font-weight:700;margin-left:.15rem}
+.form-input{width:100%;padding:.7rem .95rem;border:1.5px solid var(--border);border-radius:var(--r);font-size:.9rem;font-family:'Noto Sans JP',sans-serif;background:var(--cream);color:var(--ink);transition:all .18s}
+.form-input:focus{outline:none;border-color:var(--pri);background:white;box-shadow:0 0 0 3px rgba(192,41,43,.1)}
+.form-input.error{border-color:var(--wrong);background:var(--wrong-bg)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.reg-notice{background:#fff8f8;border:1px solid #e8c0c0;border-left:4px solid var(--pri);border-radius:var(--r);padding:.85rem 1.1rem;margin-bottom:1.5rem;font-size:.8rem;line-height:1.75;color:var(--ink-mid)}
+.reg-notice strong{color:var(--pri-dark)}
+.reg-btn{display:block;width:100%;padding:1rem;background:linear-gradient(135deg,var(--pri-dark),var(--pri));color:white;font-size:1rem;font-weight:700;border:none;border-radius:var(--r);cursor:pointer;font-family:'Noto Sans JP',sans-serif;transition:all .2s;box-shadow:0 4px 14px rgba(139,26,26,.3);letter-spacing:.03em}
+.reg-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(139,26,26,.4)}
+.reg-btn:active{transform:translateY(0)}
+
+/* ─── COVER ─── */
+#cover-screen{max-width:760px;margin:0 auto;display:none}
+.cover-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--pri-dark);color:var(--gold-lite);font-size:.7rem;font-weight:700;letter-spacing:.1em;padding:.35rem 1rem;border-radius:2rem;margin-bottom:1.5rem}
+.cover-title{font-family:'Noto Serif JP',serif;font-size:2.1rem;font-weight:700;line-height:1.3;color:var(--pri-deep);margin-bottom:.5rem}
+.cover-sub{font-size:.95rem;color:var(--ink-mid);margin-bottom:2rem}
+.cover-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.cover-card{background:white;border:1px solid var(--border);border-radius:var(--r);padding:1rem;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.cover-card .icon{font-size:1.65rem;margin-bottom:.4rem}
+.cover-card .val{font-size:1.55rem;font-weight:900;color:var(--pri-dark);font-family:'Source Code Pro',monospace}
+.cover-card .lbl{font-size:.68rem;color:var(--ink-light);margin-top:.2rem}
+.cover-notice{background:#fff8f8;border:1px solid #e8c0c0;border-left:4px solid var(--pri);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:2rem;font-size:.82rem;line-height:1.75;color:var(--ink-mid)}
+.cover-notice strong{color:var(--pri-dark)}
+.start-btn{display:inline-flex;align-items:center;gap:.75rem;background:linear-gradient(135deg,var(--pri-dark),var(--pri));color:white;border:none;padding:1rem 2.5rem;font-size:1rem;font-weight:700;border-radius:var(--r);cursor:pointer;font-family:'Noto Sans JP',sans-serif;transition:all .2s;box-shadow:0 4px 16px rgba(139,26,26,.35);letter-spacing:.03em}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(139,26,26,.45)}
+
+/* ─── QUESTION ─── */
+#exam-screen{display:none}
+.question-block{background:white;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:2rem;box-shadow:0 1px 5px rgba(92,15,15,.07)}
+.q-header{display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;background:linear-gradient(135deg,var(--pri-deep) 0%,var(--pri-dark) 100%);color:white}
+.q-num{background:var(--gold);color:var(--pri-deep);font-size:.78rem;font-weight:900;width:2.1rem;height:2.1rem;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.q-meta{flex:1}
+.q-part{font-size:.67rem;color:rgba(255,255,255,.58);margin-bottom:.14rem}
+.q-instruction{font-size:.76rem;color:var(--gold-lite)}
+.q-body{padding:1.5rem}
+.q-text{font-size:.93rem;line-height:1.78;color:var(--ink);margin-bottom:1.2rem;font-weight:500}
+.options{display:flex;flex-direction:column;gap:.55rem}
+.option-label{display:flex;align-items:flex-start;gap:.82rem;padding:.88rem 1rem;border:1.5px solid var(--border);border-radius:var(--r);cursor:pointer;transition:all .15s;background:var(--cream)}
+.option-label:hover{border-color:var(--pri);background:#fff0f0}
+.option-label input[type=radio]{display:none}
+.option-label.selected{border-color:var(--pri-dark);background:#fde8e8}
+.option-label.correct-ans{border-color:var(--correct);background:var(--correct-bg)}
+.option-label.wrong-ans{border-color:var(--wrong);background:var(--wrong-bg)}
+.option-marker{width:1.55rem;height:1.55rem;border-radius:50%;background:white;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--ink-light);flex-shrink:0;margin-top:.05rem}
+.option-label.selected .option-marker{background:var(--pri-dark);border-color:var(--pri-dark);color:white}
+.option-label.correct-ans .option-marker{background:var(--correct);border-color:var(--correct);color:white}
+.option-label.wrong-ans .option-marker{background:var(--wrong);border-color:var(--wrong);color:white}
+.option-text{font-size:.87rem;line-height:1.65;color:var(--ink-mid)}
+.explanation{display:none;margin-top:1rem;border-top:1px solid var(--border);padding-top:1rem}
+.explanation.show{display:block}
+.exp-verdict{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:700;padding:.28rem .75rem;border-radius:2rem;margin-bottom:.72rem}
+.exp-verdict.correct{background:var(--correct-bg);color:var(--correct)}
+.exp-verdict.wrong{background:var(--wrong-bg);color:var(--wrong)}
+.exp-section{margin-bottom:.82rem}
+.exp-section-title{font-size:.67rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.28rem}
+.exp-content{font-size:.84rem;line-height:1.72;color:var(--ink-mid)}
+.exp-ref{display:inline-block;background:var(--pri-deep);color:var(--gold-lite);font-size:.7rem;font-weight:600;padding:.2rem .62rem;border-radius:.25rem;margin-top:.28rem;font-family:'Source Code Pro',monospace}
+.exp-bsl{background:#f0f4ff;border-left:3px solid #4466bb;padding:.6rem .85rem;border-radius:0 var(--r) var(--r) 0;font-size:.82rem;line-height:1.65;color:#2a3870;margin-top:.5rem}
+.exp-bsl::before{content:"🇯🇵 日本BSLとの比較：";font-weight:700;display:block;margin-bottom:.22rem;font-size:.72rem}
+.q-nav{display:flex;justify-content:space-between;align-items:center;padding:.95rem 1.5rem;background:#fdf5f5;border-top:1px solid var(--border)}
+.nav-btn{display:inline-flex;align-items:center;gap:.38rem;padding:.5rem 1.1rem;border-radius:var(--r);font-size:.8rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:white;color:var(--ink-mid);font-family:'Noto Sans JP',sans-serif;transition:all .15s}
+.nav-btn:hover{border-color:var(--pri);color:var(--pri-dark)}
+.nav-btn:disabled{opacity:.32;cursor:not-allowed}
+.nav-btn.primary{background:linear-gradient(135deg,var(--pri-dark),var(--pri));border-color:var(--pri);color:white}
+.nav-btn.primary:hover{opacity:.88}
+.submit-btn{display:block;width:100%;max-width:400px;margin:2rem auto;padding:1.05rem;background:linear-gradient(135deg,var(--gold),var(--gold-lite));color:var(--pri-deep);font-size:1rem;font-weight:900;border:none;border-radius:var(--r);cursor:pointer;font-family:'Noto Sans JP',sans-serif;box-shadow:0 4px 16px rgba(200,151,58,.38);transition:all .2s;letter-spacing:.03em}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(200,151,58,.5)}
+
+/* ─── RESULT ─── */
+#result-screen{display:none}
+.result-hero{text-align:center;padding:2.75rem 2rem;background:white;border:1px solid var(--border);border-radius:var(--r);margin-bottom:1.5rem;position:relative;overflow:hidden}
+.result-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--pri-deep),var(--pri-mid),var(--gold))}
+.result-score{font-size:4.8rem;font-family:'Source Code Pro',monospace;font-weight:900;color:var(--pri-dark);line-height:1;margin-bottom:.45rem}
+.result-pct{font-size:1.35rem;font-weight:700;color:var(--ink-mid);margin-bottom:.7rem}
+.result-thankyou{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1.4rem;border-radius:2rem;font-weight:700;font-size:.9rem;background:#fde8e8;color:var(--pri-dark);border:1.5px solid #e8b0b0;margin-bottom:.8rem}
+.result-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
+.rb-card{padding:.95rem;border-radius:var(--r);border:1px solid var(--border)}
+.rb-card .rb-val{font-size:1.9rem;font-weight:900;font-family:'Source Code Pro',monospace}
+.rb-card .rb-lbl{font-size:.72rem;color:var(--ink-light);margin-top:.2rem}
+.rb-card.c{background:var(--correct-bg)}.rb-card.c .rb-val{color:var(--correct)}
+.rb-card.w{background:var(--wrong-bg)}.rb-card.w .rb-val{color:var(--wrong)}
+.rb-card.s{background:var(--skip-bg)}
+.result-registrant{background:white;border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.5rem;margin-bottom:1.4rem}
+.result-registrant h3{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:.7rem}
+.rr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+.rr-item .rr-label{font-family:'Noto Sans Bengali',sans-serif;font-size:.78rem;color:var(--ink-light)}
+.rr-item .rr-val{font-weight:700;font-size:.88rem}
+.result-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.75rem}
+.ra-btn{padding:.65rem 1.6rem;border-radius:var(--r);font-size:.88rem;font-weight:700;cursor:pointer;font-family:'Noto Sans JP',sans-serif;transition:all .15s;border:none}
+.ra-btn.primary{background:linear-gradient(135deg,var(--pri-dark),var(--pri));color:white}
+.ra-btn.secondary{background:white;color:var(--pri-dark);border:1.5px solid var(--pri-dark)}
+.ra-btn:hover{opacity:.85;transform:translateY(-1px)}
+.cat-results{background:white;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1.5rem}
+.cat-results-title{padding:.8rem 1.4rem;background:linear-gradient(135deg,var(--pri-deep),var(--pri-dark));color:var(--gold-lite);font-size:.8rem;font-weight:700;letter-spacing:.06em}
+.cat-row{display:grid;grid-template-columns:110px 1fr 75px;align-items:center;padding:.7rem 1.4rem;gap:1rem;border-bottom:1px solid var(--border);font-size:.8rem}
+.cat-row:last-child{border-bottom:none}
+.cat-label{color:var(--ink-light);font-weight:500}
+.cat-bar-wrap{height:7px;background:var(--cream);border-radius:4px;overflow:hidden}
+.cat-bar{height:100%;background:var(--pri);border-radius:4px;transition:width .8s ease}
+.cat-score{text-align:right;font-weight:700;font-family:'Source Code Pro',monospace}
+
+@media(max-width:900px){
+  .exam-container{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border)}
+  .main-content{padding:1.25rem}
+  .form-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .header-top{padding:.55rem 1rem}
+  .result-breakdown,.rr-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-logo">
+      <img src="LOGO_DoA.png" alt="DoA Logo">
+      <div class="title-wrap">
+        <h1>BNBC 2020 建築法規 学科試験</h1>
+        <p>স্থাপত্য অধিদপ্তর — গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
+      </div>
+    </div>
+    <a href="exam_en.html" class="lang-switch">🇬🇧 English</a>
+  </div>
+  <div class="header-bottom" id="header-bottom" style="display:none">
+    <span id="timer-display">60:00</span>
+    <div class="progress-wrap">
+      <div class="progress-label">解答進捗</div>
+      <div id="progress-bar-outer"><div id="progress-bar-inner"></div></div>
+    </div>
+    <span class="answered-count" id="answered-count">0 / 30 解答済</span>
+  </div>
+</header>
+
+<div class="exam-container">
+  <aside class="sidebar" id="sidebar" style="display:none">
+    <div class="sidebar-title">問題ナビゲーター</div>
+    <div class="q-grid" id="q-grid"></div>
+    <div class="sidebar-stats">
+      <div class="stat-row"><span class="label">解答済</span><span class="value" id="stat-answered">0</span></div>
+      <div class="stat-row"><span class="label">未回答</span><span class="value" id="stat-unanswered">30</span></div>
+      <div class="stat-row"><span class="label">現在問題</span><span class="value" id="stat-current">—</span></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- 受験者登録 -->
+    <div id="reg-screen">
+      <div class="reg-card">
+        <div class="reg-card-header">
+          <img src="LOGO_DoA.png" alt="DoA" class="reg-logo">
+          <div class="reg-header-text">
+            <h2>受験者情報の入力</h2>
+            <p>পরীক্ষার্থীর তথ্য — 試験開始前に以下の全項目を入力してください</p>
+          </div>
+        </div>
+        <div class="reg-form">
+          <div class="reg-notice">
+            <strong>注意事項：</strong>本試験の結果は研修・学習目的での参考情報として記録されます。試験結果は昇進・降格・職務上の評価には<strong>一切影響しません</strong>。入力情報は集計・分析にのみ使用されます。<br>
+            <span style="color:var(--pri);font-size:.78rem">★ すべての項目が必須です。未入力の場合は次のページに進めません。</span>
+          </div>
+
+          <div class="form-row">
+            <span class="form-label-bn">নাম <span class="req-star">★</span></span>
+            <span class="form-label-sub">氏名 / Full Name（必須）</span>
+            <input type="text" class="form-input" id="f-name" placeholder="お名前を入力してください">
+          </div>
+
+          <div class="form-grid">
+            <div class="form-row">
+              <span class="form-label-bn">পদবী <span class="req-star">★</span></span>
+              <span class="form-label-sub">職位 / Designation（必須）</span>
+              <input type="text" class="form-input" id="f-designation" placeholder="e.g. Senior Architect">
+            </div>
+            <div class="form-row">
+              <span class="form-label-bn">সার্কেল/বিভাগ/শাখা <span class="req-star">★</span></span>
+              <span class="form-label-sub">所属 / Circle/Division/Branch（必須）</span>
+              <input type="text" class="form-input" id="f-circle" placeholder="e.g. Circle-1, Division-1">
+            </div>
+          </div>
+
+          <div id="reg-error" style="display:none;background:var(--wrong-bg);color:var(--wrong);font-size:.8rem;padding:.6rem .9rem;border-radius:var(--r);margin-bottom:1rem;border:1px solid #e8b0b0">
+            ⚠ すべての項目（氏名・職位・所属）を入力してください。
+          </div>
+          <button class="reg-btn" onclick="proceedToCover()">次へ → 試験案内へ進む</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 試験案内 -->
+    <div id="cover-screen">
+      <div class="cover-badge">🏛 DoA 公式試験 — 一級建築士試験準拠形式</div>
+      <h1 class="cover-title">BNBC 2020<br>建築法規 学科試験</h1>
+      <p class="cover-sub">Bangladesh National Building Code 2020 — 建築局（DoA）実務建築士向け</p>
+      <div class="cover-grid">
+        <div class="cover-card"><div class="icon">📋</div><div class="val">30</div><div class="lbl">問題数</div></div>
+        <div class="cover-card"><div class="icon">⏱</div><div class="val">60</div><div class="lbl">制限時間（分）</div></div>
+        <div class="cover-card"><div class="icon">📖</div><div class="val">全問</div><div class="lbl">解説あり</div></div>
+      </div>
+      <div class="cover-notice">
+        <strong>受験上の注意</strong><br>
+        ・各問題についてBNBC 2020の規定に照らし、問題文の指示（「最も正しいもの」または「最も不適当なもの」）に従って1つ選択してください。<br>
+        ・試験開始後は制限時間（60分）のカウントが始まります。<br>
+        ・解答はいつでも変更できます。最終提出前に全問の確認を推奨します。<br>
+        ・提出後、全問の詳細解説と日本建築基準法（BSL）との比較解説が表示されます。
+      </div>
+      <button class="start-btn" onclick="startExam()">▶ 試験を開始する</button>
+    </div>
+
+    <!-- 問題 -->
+    <div id="exam-screen">
+      <div id="questions-container"></div>
+      <button class="submit-btn" onclick="submitExam()">📤 試験を提出する</button>
+    </div>
+
+    <!-- 結果 -->
+    <div id="result-screen">
+      <div class="result-hero" id="result-hero"></div>
+      <div class="result-registrant" id="result-registrant"></div>
+      <div class="cat-results">
+        <div class="cat-results-title">📊 Part別得点分析</div>
+        <div id="cat-breakdown"></div>
+      </div>
+      <div class="result-actions">
+        <button class="ra-btn primary" onclick="reviewAnswers()">📖 全問解説を確認する</button>
+        <button class="ra-btn secondary" onclick="restartExam()">🔄 もう一度受験する</button>
+      </div>
+      <div id="review-area" style="display:none;margin-top:2rem"></div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    id: 1,
+    part: "Part I, Chapter 1",
+    theme: "BNBC 2020の目的・適用範囲",
+    instruction: "最も不適当なものはどれか",
+    text: "BNBC 2020の目的および構成に関する次の記述のうち、最も不適当なものはどれか。",
+    options: [
+      "BNBC 2020は「バングラデシュ国家建築基準（Bangladesh National Building Code）2020」と称し、施行時から即時効力を生じる。",
+      "本コードの目的は、バングラデシュ国内すべての建物の設計・施工・材料品質・用途・位置および維持管理に関する最低基準を定め、実現可能な限りにおいて生命・健康・財産および公共福祉を守ることである。",
+      "建物に接続・付属する設備・サービス・付帯設備の設置および使用についても、本コードの目的達成のため本コードの規制対象となる。",
+      "BNBC 2020の規定は、バングラデシュ国内のすべての建物に適用されるが、既存建築物については本コード施行後に行われる増改築・用途変更のある部分に限り適用され、既存のままの部分には適用されない。"
+    ],
+    answer: 3,
+    explanation: {
+      verdict: "選択肢4が不適当です。",
+      reason: "BNBC 2020 Part Iには「既存のままの部分には適用されない」という適用除外の記述は存在しません。むしろPart IXは既存建築物へのCodeの包括的適用を規定しており、Part IXの適用除外は歴史的建築物のみです（Sec 1.2.1）。「既存のまま変更がない部分には適用されない」という限定的解釈は本コードに根拠がありません。",
+      ref: "BNBC 2020 Part I, Ch.1, Clause 1(2) / Part IX, Ch.1, Sec 1.2.1",
+      bsl: "日本の建築基準法第3条には「既存不適格建築物」制度があり、法改正前に適法に建設された建物については従前の規定が適用される場合があります。BNBCにはこれに相当する体系的な「既存不適格」の概念が明示されていない点が、日本の建築士が誤解しやすいポイントです。"
+    }
+  },
+  {
+    id: 2,
+    part: "Part I, Chapter 2",
+    theme: "BNBC 2020の定義",
+    instruction: "最も不適当なものはどれか",
+    text: "BNBC 2020における定義に関する次の記述のうち、最も不適当なものはどれか。",
+    options: [
+      "「高層建築物（High Rise Building）」とは、10階超または基準データム（Reference Datum）から高さ33 mを超える建物をいい、屋上水槽・機械室・通信塔等の建物付属物はその高さの算定に含めない。",
+      "「地下室（Basement）」とは、当該階の床面積の50%以上が、隣接道路の冠天端から1 m以上の深さに位置する建物の階をいう。",
+      "「建築士（Architect）」とは、建築学の学士号（Bachelor Degree in Architecture）を有し、バングラデシュ建築家協会（IAB）の会員である者をいい、上級学位保有者のみに限定されない。",
+      "「建築局（Building Official）」は、各地域のAuthorityが任命する本コードの管轄行政官であり、その資格要件として最低限「建築士・土木技術者または都市計画士」のいずれかであることが必要とされているが、この資格を有しない者は、たとえ上位当局による指名があっても例外なく建築局として機能することはできない。"
+    ],
+    answer: 3,
+    explanation: {
+      verdict: "選択肢4が不適当です。",
+      reason: "Sec 16（Part II, Ch.2）は建築局の最低資格要件を「建築士・土木技術者・都市計画士のいずれか」と定めていますが、「in addition to fulfilling any other requirement of the Authority」という文言があり、Authorityが他の要件を設定する余地も残されています。また、Sec 14(5)では「指定職員への権限委任」が可能と規定されており、「いかなる例外もなく機能できない」という断言は誤りです。",
+      ref: "BNBC 2020 Part II, Ch.2, Sec 16; Sec 14(5)",
+      bsl: "日本では建築主事の資格（一級建築士試験合格後の国家試験）が法定されており、資格要件のより明確な法的位置づけという点でBNBCより厳格です。"
+    }
+  },
+  {
+    id: 3,
+    part: "Part II, Chapter 2",
+    theme: "規制機関（BBRA）の構成",
+    instruction: "最も正しいものはどれか",
+    text: "バングラデシュ建築規制機関（BBRA）の構成と建築局に関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "BBRAは7名の委員で構成され、政府が委員を任命し、任期は5年である。",
+      "BBRAの本部はチッタゴン（Chittagong）に置く。",
+      "BBRA委員会は、土木技術者・建築士・都市計画士・法律家・行政官の5名で構成され、政府がそのうちの1名を会長（Chairman）に指名する。",
+      "建築局長（Building Official）の職務代行として指定された職員は、建築局と同等の権限を行使できるが、その権限行使にあたっては毎回BBRA会長の事前承認を必要とする。"
+    ],
+    answer: 2,
+    explanation: {
+      verdict: "選択肢3が正しいです。",
+      reason: "Sec 12(1)に「5名の委員：(a)土木技術者30年経験、(b)建築士30年経験、(c)都市計画士30年経験、(d)法律家（高等裁判所判事相当）、(e)バングラデシュ公務員30年経験」と規定され、Sec 12(3)に「政府がそのうちの1名を会長に指名」と明記されています。選択肢1は「7名・5年」が誤り（正：5名・3年）、選択肢2は本部所在地が誤り（正：ダッカ）、選択肢4は毎回事前承認という要件は存在しません。",
+      ref: "BNBC 2020 Part II, Ch.2, Sec 11; Sec 12(1)(2)(3)",
+      bsl: "日本には特定行政庁（建築主事を置く地方公共団体の長）の権限があります。BBRAの「法律家・行政官を含む5名委員会」は日本の専門技術者中心の建築行政組織とは異なる多職種協働型の仕組みです。"
+    }
+  },
+  {
+    id: 4,
+    part: "Part II, Chapter 3",
+    theme: "建築確認・許可の有効期間と免除",
+    instruction: "最も正しいものはどれか",
+    text: "建築確認申請の許可の有効期間および免除に関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "建築確認（Building Permit）の有効期間は、発行日から24ヶ月であり、ただし根切り底（Plinth Level）まで工事が完了している場合を除く。",
+      "本コード施行前に取得した許可に基づき着工した建物であっても、施行日から3年以内に完成しない場合、当該許可は失効したものとみなされ、改めて本コードの規定に従った許可取得が必要となる。",
+      "高さ2.75 m未満の固体（Solid）境界塀の建設は、本コードが定める許可不要の軽微工事に該当する。",
+      "建築確認申請が正確かつ完全に提出されたにもかかわらず建築局が15日以内に通知を行わない場合、申請はみなし承認される。"
+    ],
+    answer: 1,
+    explanation: {
+      verdict: "選択肢2が正しいです。",
+      reason: "Sec 3.2.2に「本コード施行前に取得した許可で、許可発行日から3年以内に完成しない場合は失効・新規許可が必要」と明記されています。選択肢1は建築確認の有効期間が誤り（正：36ヶ月）。選択肢3は固体塀の許可免除基準が誤り（正：1.5 m未満。2.75 mは開放塀の基準）。選択肢4はみなし承認の期限が誤り（正：Building Permitは45日。15日は土地利用証明書と入居証明書の期限）。",
+      ref: "BNBC 2020 Part II, Ch.3, Sec 3.2.1; Sec 3.2.2; Table 2.3.2",
+      bsl: "日本の建築基準法では確認済証の有効期間の概念は施行規則に規定されています。BNBCの「コード施行前取得許可の3年以内完成義務」は制度移行期の法的問題として重要です。"
+    }
+  },
+  {
+    id: 5,
+    part: "Part III, Chapter 1",
+    theme: "天井高・室寸法",
+    instruction: "最も不適当なものはどれか",
+    text: "建物の天井高および室の寸法に関する次の記述のうち、最も不適当なものはどれか。",
+    options: [
+      "非空調の住宅・業務・物販用途建物における居室（Kitchen・Store・Utility Room等を除く）の天井高は、仕上げ床面から仕上げ天井の下端まで2.75 m以上でなければならない。ただし、当該居室の床面積の3分の1以内の部分については2.44 m以上でよい。",
+      "空調付き居室の最低天井高は2.44 mであり、空調ダクト下の最低有効頭上空間も2.44 mを確保しなければならない。",
+      "教育・施設収容・医療・集会用途の非空調建物の最低天井高は3.0 mであり、これらの空調建物の場合は2.6 mである。",
+      "工業・倉庫・危険用途の非空調建物における最低天井高は3.5 mであり、空調建物の場合は2.6 mである。"
+    ],
+    answer: 3,
+    explanation: {
+      verdict: "選択肢4が不適当です。",
+      reason: "Table 3.1.9によれば、工業・倉庫・危険用途の非空調建物の最低天井高は3.5 mで正しいですが、空調建物の場合は「2.6 m」ではなく「3.0 m」です。2.6 mは教育・施設収容・医療・集会用途の空調建物の天井高です。表の段を1段間違えることで誤りを誘発する問題です。",
+      ref: "BNBC 2020 Part III, Ch.1, Sec 1.14.2.1(c), Table 3.1.9",
+      bsl: "日本の建築基準法施行令第21条では居室の天井高は2.1 m以上（最低値）ですが、BNBCは用途別に3.0〜3.5 mという高い基準を設定しています。バングラデシュの高温多湿な気候への対応が反映されています。"
+    }
+  },
+  {
+    id: 6,
+    part: "Part III, Chapter 1",
+    theme: "高さ制限・オープンスペース",
+    instruction: "最も正しいものはどれか",
+    text: "建物の高さ制限および敷地内オープンスペースに関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "Type I-C構造の建物の最高許容高さは、前面道路幅と前面空地の合計の2倍が13.6 m以上の場合、6階または20 mとされる。",
+      "Type I-DおよびI-E（Group I）の全構造種別ならびにGroup IIの全構造種別について、前面道路幅と前面空地の合計の2倍が13.6 m以上の場合の最高許容高さは3階または11 mであり、無保護種別（I-E・II-C・II-E）については1階または8 mが上限である。",
+      "教育・施設収容・医療用途の建物が建設される敷地における総オープンスペースは、敷地面積の33%以上でなければならない。",
+      "前面道路幅が23 m以上の敷地に建設されるType I-A・I-B構造の建物については、住宅用途に限り高さ制限がなく、業務・物販建物には高さ制限が引き続き適用される。"
+    ],
+    answer: 1,
+    explanation: {
+      verdict: "選択肢2が正しいです。",
+      reason: "Sec 1.9.2.4とTable 3.1.7の注記(*)の規定通りです。選択肢1のType I-Cの最高許容高さは「4階または14 m」が正しく（Sec 1.9.2.3）、選択肢3の教育・施設収容・医療用途の最低オープンスペース率は「50%以上」が正しく（Sec 1.8.3）、選択肢4の高さ制限なしは住宅だけでなく業務・物販建物にも適用されます（Sec 1.9.2.2）。",
+      ref: "BNBC 2020 Part III, Ch.1, Sec 1.9.2.4; Table 3.1.7 Note(*); Sec 1.8.3",
+      bsl: "日本では建築基準法第56条（道路斜線制限）や第55条（建ぺい率・容積率）によって高さや規模が制限されます。BNBCの「道路幅+前面空地の2倍」による高さ算定方式は日本の道路斜線制限の概念に類似していますが、数値体系が異なります。"
+    }
+  },
+  {
+    id: 7,
+    part: "Part III, Chapter 2",
+    theme: "用途分類（Occupancy Classification）",
+    instruction: "最も不適当なものはどれか",
+    text: "建物の用途分類（Occupancy Classification）に関する次の記述のうち、最も不適当なものはどれか。",
+    options: [
+      "就学前の6名超の児童に対して保育・レクリエーション・教育を行う施設は、Occupancy B3（Pre-School Facilities）に分類される。",
+      "成人個人に対して、宿泊・生活・浴室設備を有料で提供するホテルは、調理設備の有無にかかわらず、Occupancy A5（Hotels and Lodging Houses）に分類される。",
+      "Occupancy L（Utilities）は、Occupancy J（Hazardous）を含むすべての用途との組み合わせにおいて主用途の非分離使用とみなされ、特別安全措置は不要とされる。",
+      "BNBC 2020のTable 3.2.6（A-Zリスト）に明示されていない用途の分類は、不服申し立て委員会（Board of Appeals）が生命安全および火災危険性を考慮して決定する。"
+    ],
+    answer: 2,
+    explanation: {
+      verdict: "選択肢3が不適当です。",
+      reason: "Sec 2.1.2の規定は「Occupancy J（Hazardous）を【除く】すべての用途に対して付属するOccupancy Lは主用途の非分離使用とみなされる」というものです。Occupancy Jとの組み合わせは除外されています。また「特別安全措置は不要」も誤りで、「本コードの規定に従って特別安全措置を講じなければならない（shall be taken special safety measure）」と明記されています。二重の誤りを含む選択肢です。",
+      ref: "BNBC 2020 Part III, Ch.2, Sec 2.1.2",
+      bsl: "日本の建築基準法施行令第112条の「異種用途区画」では、危険用途との組み合わせに対してより厳格な区画要件が課されます。BNBCのOccupancy J（Hazardous）の組み合わせ禁止という規定はこれに対応する概念を持っています。"
+    }
+  },
+  {
+    id: 8,
+    part: "Part III, Chapter 3",
+    theme: "耐火構造種別（Construction Types）",
+    instruction: "最も正しいものはどれか",
+    text: "建物の耐火構造種別に関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "Type I-Aは、耐力壁その他主要構造部材が一般に3時間耐火性能を有する構造種別に分類される。",
+      "高さ33 mを超える建物は、すべて不燃材料（Non-Combustible Materials）で建設されなければならない。",
+      "Group II（可燃材料構造）のType II-Aは、無保護木軸組構造（Unprotected Wood Frame）に分類される。",
+      "BNBCが要求する構造種別よりも上位の種別を採用した場合は、当該上位種別のすべての要件を満たしていなくても、上位の種別として指定することができる。"
+    ],
+    answer: 1,
+    explanation: {
+      verdict: "選択肢2が正しいです。",
+      reason: "Sec 3.1.1に「Buildings having a height of more than 33 m shall be constructed with non-combustible materials.」と明記されています。選択肢1はType I-Aの耐火時間が誤り（正：4時間。3時間はType I-B）。選択肢3はType II-Aの種別が誤り（正：Heavy Timber。Unprotected Wood FrameはII-E）。選択肢4は「すべての要件を満たさなければ下位種別として指定」というのが正しい規定です（Sec 3.1.1）。",
+      ref: "BNBC 2020 Part III, Ch.3, Sec 3.1.1",
+      bsl: "日本では高さ31mを超える建築物（建基法第21条等）に耐火建築物等が義務付けられます。BNBCの「33m」という閾値は日本の「31m」とは異なるため注意が必要です。"
+    }
+  },
+  {
+    id: 9,
+    part: "Part III, Chapter 4",
+    theme: "エネルギー効率・再生可能エネルギー",
+    instruction: "最も不適当なものはどれか",
+    text: "エネルギー効率とサステナビリティ要件に関する次の記述のうち、最も不適当なものはどれか。",
+    options: [
+      "Occupancy B・C・D・Eの建物の水平露出屋根スラブの50%以上に、最低300 mmの植栽土壌を有する屋上緑化システム（Green Roofing System）を設けなければならない。",
+      "機械換気・冷房を行う建物（危険・倉庫用途等を除く）において、頻繁に使用される区域では、床面積の4%超に相当する開閉可能な窓（Openable Window）の設置が必要とされる。",
+      "Occupancy A（住宅）の建物は、全電力負荷の5%を再生可能エネルギーで賄うことが義務付けられており、Occupancy A以外のすべての用途の建物は、照明・換気扇荷重の3%を再生可能エネルギーで賄わなければならない。",
+      "エスカレーターは、すべての用途の建物において、トラフィックが検知されない状態が最大3分続いた場合に速度を落とすか、または最大15分経過後に停止するエネルギー節約機能のいずれかを装備しなければならない。"
+    ],
+    answer: 2,
+    explanation: {
+      verdict: "選択肢3が不適当です。",
+      reason: "Sec 4.5.6.1と4.5.6.2の規定は逆です。正しくは：Occupancy A（住宅）は全電力負荷の【3%】、Occupancy A以外はすべて照明・換気扇荷重の【5%】です。本選択肢は数値が入れ替わっています。「住宅は負荷が少ないから低い%」という直感と逆になっており、条文を正確に読まないと間違える典型的な問題です。",
+      ref: "BNBC 2020 Part III, Ch.4, Sec 4.5.6.1 & 4.5.6.2",
+      bsl: "日本の建築物省エネ法（2021年改正）では建物の種類・規模に応じたZEB・ZEH（ネット・ゼロ・エネルギー）基準が設けられていますが、再生可能エネルギーの比率を用途別に明示するBNBCとは規制の枠組みが異なります。"
+    }
+  },
+  {
+    id: 10,
+    part: "Part IV, Chapter 1",
+    theme: "防火の一般規定",
+    instruction: "最も正しいものはどれか",
+    text: "防火に関する一般規定のうち、次の記述として最も正しいものはどれか。",
+    options: [
+      "防火設計の前提として、火災は同時に複数の出火源から発生するものとして計画しなければならない。",
+      "「集会（Assembly）」とは、50名以上の者が審議・礼拝・娯楽・飲食・交通手段の待合等の目的で集まる建物またはその一部（在室者数にかかわらず特殊アミューズメント建物を含む）をいう。",
+      "Occupancy J（Hazardous）は、本コードの規定により、他のいかなる用途分類とも混合用途または分離用途として組み合わせることができる。",
+      "建物の修繕・変更工事を行う場合、既存の避難手段と防火システムが継続的に維持されているか、または同等の安全度を提供する代替手段が講じられているならば、当該工事の実施は禁止されない。"
+    ],
+    answer: 3,
+    explanation: {
+      verdict: "選択肢4が正しいです。",
+      reason: "Part IV, Ch.3, Sec 3.1の規定通りです。修繕・変更工事は既存の避難手段・防火システムが継続維持されているか、同等の代替安全措置が取られている限り禁止されません。選択肢1は誤り（Sec 3.3.1(b)に「複数の出火源を同時に想定しない」と明記）。選択肢3は誤り（Sec 2.4に「Occupancy Jはいかなる用途とも混合・分離用途として組み合わせられない」と明記）。",
+      ref: "BNBC 2020 Part IV, Ch.3, Sec 3.1 / Part IV, Ch.2, Sec 2.4",
+      bsl: "日本の建築基準法第86条の7（既存不適格建築物の増改築等）では、既存部分の一定の維持を条件として増改築が認められる仕組みがあります。BNBCも同様の思想で工事中の安全確保を前提条件としています。"
+    }
+  },
+  {
+    id: 11,
+    part: "Part IV, Chapter 2",
+    theme: "防火上の予防的要件・混合用途",
+    instruction: "最も不適当なものはどれか",
+    text: "混合用途・分離用途の取り扱いおよびFire Zoneに関する次の記述のうち、最も不適当なものはどれか。",
+    options: [
+      "同一フロアまたは建物内に2種類以上の用途を統合して収容する場合は「混合用途（Mixed Occupancy）」とみなされ、Part 3のA-ZリストおよびTable 3.2.1に従い適用が認められる。",
+      "危険用途（Occupancy J）は、いかなる他の用途分類とも、混合用途または分離用途として組み合わせることができない。",
+      "分離用途（Separated Occupancy）とは、同一フロアまたは建物内でTable 3.2.1に定める耐火区画によって隔てられた2種類以上の用途を指す。",
+      "本コードにおける「Fire Zone（防火区域）」は、建物の内部区画を指す概念であり、市街地を複数の区域に分割して指定するものではない。"
+    ],
+    answer: 3,
+    explanation: {
+      verdict: "選択肢4が不適当です。",
+      reason: "BNBC Part IV, Ch.2, Sec 2.3に「Fire Zonesとは、市街地・タウンシップ・自治体の開発エリアを、建物の内在的な火災危険性と求められる安全度に基づいて別個のエリアとして区分したもの」と定義されています。Fire Zoneは「建物の内部区画」ではなく「市街地レベルの外部的ゾーニング概念」です。",
+      ref: "BNBC 2020 Part IV, Ch.2, Sec 2.3",
+      bsl: "日本では「防火地域・準防火地域」（建基法第61条・第62条）という都市計画区域を単位とした防火規制があります。BNBCのFire Zoneはこれに対応する概念であり、建物内部の「防火区画」（建基法施行令第112条）とは異なります。"
+    }
+  },
+  {
+    id: 12,
+    part: "Part IV, Chapter 3",
+    theme: "避難施設：在室者負荷・階段幅",
+    instruction: "最も正しいものはどれか",
+    text: "避難施設の設計に関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "昇降機（リフト）・エスカレーター・動く歩道は、いかなる場合においても避難システムの構成要素として算入することはできない。",
+      "在室者数が50名を超える用途区分において、出口扉は避難方向に向かって開く開き戸でなければならず、扉の開放によって廊下の幅が0.9 m未満に狭められてはならない。",
+      "集会・教育・施設収容建物における回転扉は、各扉の最小直径が2.7 m以上であることを条件として出口として使用でき、1基あたり最大100名分の出口容量として算入できる。",
+      "アパート（Occupancy A3）の避難階段の最低幅は1,120 mmであり、病院（Occupancy D）の患者用区域の避難階段の最低幅は2,235 mmである。"
+    ],
+    answer: 3,
+    explanation: {
+      verdict: "選択肢4が正しいです。",
+      reason: "Table 4.3.6の規定通りです。Occupancy A3（Flats/Apartments）：1,120 mm、Occupancy D（Hospital）患者用区域：2,235 mm。選択肢1は誤り（Sec 3.2.3に「火災時に安全に運用できるよう設計・設置されている場合は例外として算入可」と規定）。選択肢3は誤り（Sec 3.9.7に集会・教育・施設収容建物では回転扉の使用を明確に禁止。算入上限も50名であり100名は誤り）。",
+      ref: "BNBC 2020 Part IV, Ch.3, Table 4.3.6; Sec 3.2.3; Sec 3.9.7",
+      bsl: "日本では建築基準法施行令第23条（階段寸法）・第119条（廊下幅）に用途・規模ごとの寸法が規定されています。病院の廊下幅（令第119条）は1.8m以上が要求されており、BNBCの病院患者用階段幅2,235mmは日本の一般廊下幅より大きい基準です。"
+    }
+  },
+  {
+    id: 13,
+    part: "Part IV, Chapter 3",
+    theme: "避難施設：出口扉・廊下",
+    instruction: "最も不適当なものはどれか",
+    text: "出口扉および廊下の規定に関する次の記述のうち、最も不適当なものはどれか。",
+    options: [
+      "すべての出口扉の幅は1 m以上、高さは2 m以上でなければならない。スライド式扉および吊り下げ式扉は避難出口として使用することができない。",
+      "すべての避難用廊下および通路は1時間以上の耐火性能を有しなければならず、出口への開口部の防火扉・防火窓は20分以上の耐火性能を有しなければならない。",
+      "廊下・通路の最低天井高（Ceiling Height）は2.4 mでなければならない。",
+      "避難経路の歩行面の勾配は1/20を超える場合にはすべてスロープまたは階段によることとされており、変化量が60 mmを超え130 mm以下の段差は1対2の面取りを施さなければならない。ただし変化量が530 mm以上の場合は必ずスロープか階段によること。"
+    ],
+    answer: 3,
+    explanation: {
+      verdict: "選択肢4が不適当です。",
+      reason: "Sec 3.3.5(f)は「歩行面の傾斜（走行方向）は1/20を超えてはならない」と規定しており、「1/20を超えたらすべてスロープ/階段が必要」という断定的読み替えは条文の精確な記述ではありません。また、スロープまたは階段を義務付けているのはSec 3.3.5(d)の「530 mm以上の変化量」の場合であり、1/20超えとスロープ/階段義務を直結させた表現は過度な単純化です。選択肢の記述は複数の条文を混在させており不正確です。",
+      ref: "BNBC 2020 Part IV, Ch.3, Sec 3.3.5",
+      bsl: "日本の建築基準法施行令第26条（スロープ）・第24条（踊場の踏幅）では勾配と段差に関する詳細な規定があります。BNBCのSec 3.3.5は「1/20」「60mm」「130mm」「530mm」という複数の数値閾値を組み合わせた規定で、精確な条文読解が求められます。"
+    }
+  },
+  {
+    id: 14,
+    part: "Part IV, Chapter 5",
+    theme: "防火設備：性能規定設計",
+    instruction: "最も正しいものはどれか",
+    text: "防火検知・消火システムの要件に関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "Part IV Chapter 5の防火設備の設置は、仕様規定（Prescriptive）方式に基づき、建物の構造種別・用途分類ごとに画一的な設備仕様が定められている。",
+      "防火システムの設計シナリオでは、同一空間内で同時に複数の出火源から火災が発生することを想定して計画しなければならない。",
+      "本章の防火設備要件は最低基準であり、より高水準の設備を追加設置することを妨げない。",
+      "防火保護システムの設計シナリオは、設計者が任意に設定でき、管轄機関（Authority having jurisdiction）への書類提出・証明を必要としない。"
+    ],
+    answer: 2,
+    explanation: {
+      verdict: "選択肢3が正しいです。",
+      reason: "Sec 5.1に「Provisions of this Chapter shall be considered as minimum requirement and shall not be intended to prevent additional installation of higher standard of equipment.」と明記されています。選択肢1は誤り（Sec 5.1に「performance based（性能規定ベース）」と明記）。選択肢2は誤り（「複数の出火源を同時に想定しない」がSec 3.3.1(b)の規定）。選択肢4は誤り（Sec 5.1.1(c)に管轄当局への文書化・証明義務が明記）。",
+      ref: "BNBC 2020 Part IV, Ch.5, Sec 5.1; Sec 5.1.1(c)",
+      bsl: "日本の消防法施行令（設備・器具の技術上の基準）は主として仕様規定ベースですが、近年は性能規定化が進んでいます。BNBCがPart IVで「性能規定ベース」を明示している点は先進的な取り組みです。"
+    }
+  },
+  {
+    id: 15,
+    part: "Part V, Chapter 1",
+    theme: "建築材料：適用範囲と定義",
+    instruction: "最も不適当なものはどれか",
+    text: "建築材料の適用範囲と定義に関する次の記述のうち、最も不適当なものはどれか。",
+    options: [
+      "Part Vで規定される材料基準は、利用可能なBDS（バングラデシュ規格）が増加するに伴い、その改正・追補により補足・代替されることが予定されており、常に最新版の規格を適用することが実務上求められる。",
+      "「軽量骨材（Lightweight Aggregate）」は、乾燥単位重量が11.25 kN/m³以下の骨材として定義される。",
+      "Part Vにおける定義がPart 1の定義と矛盾または相違する場合、Part 1の定義が優先して適用される。",
+      "「混和材（Admixture）」とは、コンクリートの性能を修正する目的で、水・骨材・水硬性セメント以外の材料としてコンクリートに添加される材料をいう。"
+    ],
+    answer: 2,
+    explanation: {
+      verdict: "選択肢3が不適当です。",
+      reason: "Part V, Ch.1, Sec 1.2の冒頭に「In case of any conflict or contradiction between a definition given in this Section and that in Part 1, the meaning provided in this Part shall govern for interpretation of the provisions of this Part.」と規定されています。すなわちPart VとPart 1の定義が矛盾する場合は「本Part（Part V）の定義が優先」されます。「Part 1が優先」という本選択肢の記述は正反対です。",
+      ref: "BNBC 2020 Part V, Ch.1, Sec 1.2 (opening paragraph)",
+      bsl: "日本の建築基準法では法律・政令・規則・告示の間での定義優先順位は法令の位置付けに依存しますが、各章の定義規定が「本章では当該定義が優先」とする自律的規定を設ける構造はBNBCの特徴です。各Partを横断して参照する際は、各Partの定義規定を最初に確認する習慣が重要です。"
+    }
+  },
+  {
+    id: 16,
+    part: "Part V, Chapter 2",
+    theme: "建築材料：試験・承認",
+    instruction: "最も正しいものはどれか",
+    text: "建築材料の試験・承認手続きに関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "使用済み・再利用建築材料の使用にあたっては、新材料と同等の基準を満たすことに加え、建築局の特別許可と第三者認証機関による認証の両方が必要である。",
+      "新材料・代替材料の使用前に取得すべき建築局の承認は、口頭によるものでも有効であり、後日書面化することが推奨されている。",
+      "BDSが特定の材料の試験方法を定めていない場合、試験はISO等の国際規格にのみ従わなければならず、建築局が独自に試験手順を定めることはできない。",
+      "建築材料の試験はBSTI（バングラデシュ規格試験機関）の標準試験方法に従い、BDSが存在しない場合は建築局が試験手順を決定する権限を有し、試験は建築局が認める公認試験機関で実施されなければならない。"
+    ],
+    answer: 3,
+    explanation: {
+      verdict: "選択肢4が正しいです。",
+      reason: "Sec 2.1.4の条文を正確に反映しています。選択肢1は誤り（使用済み材料はSec 2.1.2に「新材料と同等の要件を満たせば使用可」とあるだけで特別許可・第三者認証は不要）。選択肢2は誤り（Sec 2.1.1に「Approval in writing（書面による承認）」と明記）。選択肢3は誤り（Sec 2.1.4に「BDS不在時はBuilding Officialが試験手順を決定する」と明記）。",
+      ref: "BNBC 2020 Part V, Ch.2, Sec 2.1.4",
+      bsl: "日本では建築材料の規格はJIS（日本工業規格）が基本となり、建築基準法第37条に基づく大臣認定品等の制度があります。BNBCのBSTIはJISに相当しますが、BSTIが未整備の規格については建築局が試験方法を定める権限を持つという点が特徴的です。"
+    }
+  },
+  {
+    id: 17,
+    part: "Part VI, Chapter 2",
+    theme: "積載荷重の低減",
+    instruction: "最も正しいものはどれか",
+    text: "積載荷重の低減に関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "サイクロンシェルターの積載荷重は原則として低減できないが、2フロア以上を支持する部材については例外として20%の低減が認められる。",
+      "4.80 kN/m²を超える重大積載荷重（Heavy Live Load）はいかなる場合においても低減が認められない。",
+      "低減後の積載荷重Lは、1フロアを支持する部材についてはL₀の50%、2フロア以上を支持する部材についてはL₀の40%を下回ってはならない。",
+      "集会用途（Public Assembly）においては、設計積載荷重が4.80 kN/m²以下である場合、一般の積載荷重低減規定を適用して荷重を低減することが認められる。"
+    ],
+    answer: 2,
+    explanation: {
+      verdict: "選択肢3が正しいです。",
+      reason: "Sec 2.3.13.1の低減式（Eq. 6.2.1）における下限値の規定通りです。「L shall not be less than 0.50 L₀ for members supporting one floor and not less than 0.40 L₀ for members supporting two or more floors.」選択肢1は誤り（サイクロンシェルターは例外なしの絶対禁止。Sec 2.3.13.4(b)）。選択肢2は誤り（4.80超の重大LLでも2フロア以上支持部材は20%低減可能という例外があります。Sec 2.3.13.2）。選択肢4は誤り（Sec 2.3.13.4(a)に「集会用途では4.80 kN/m²以下でも低減禁止」）。",
+      ref: "BNBC 2020 Part VI, Ch.2, Sec 2.3.13.1; Sec 2.3.13.4",
+      bsl: "日本の建築基準法施行令第85条では積載荷重に関する規定が用途別に設けられていますが、「サイクロンシェルター」という特定用途の低減絶対禁止という規定は日本には存在しません。バングラデシュの地理的特性を直接反映した規定として重要です。"
+    }
+  },
+  {
+    id: 18,
+    part: "Part VI, Chapter 2",
+    theme: "風荷重・地震荷重の基本概念",
+    instruction: "最も不適当なものはどれか",
+    text: "風荷重および地震荷重の基本概念に関する次の記述のうち、最も不適当なものはどれか。",
+    options: [
+      "基本風速（Basic Wind Speed, V）は、地上10 mにおける3秒ガスト速度であり、再現期間（Return Period）は50年に設定されている。",
+      "「低層建築物（Low-Rise Building）」に分類されるためには、平均屋根高さhが18.3 m以下であること、かつ平均屋根高さhが最小水平寸法（Least Horizontal Dimension）を超えないことの2条件を同時に満たす必要がある。",
+      "設計地震（Design Earthquake）は、最大考慮地震（MCE）の2分の1（1/2）に相当する地震動として定義される。",
+      "バングラデシュのサイクロン危険地域（Cyclone Prone Regions）には、Sundarbans・バリサル南部・パトゥアカリ・ハティア・ボラ・チッタゴン東部・コックスバザールが含まれる。"
+    ],
+    answer: 2,
+    explanation: {
+      verdict: "選択肢3が不適当です。",
+      reason: "Sec 2.1.3（Design Earthquake）の定義に「two-thirds of the corresponding Maximum Considered Earthquake (MCE)（MCEの2/3）」と明記されています。「1/2」は根拠のない誤りです。MCE→設計地震のスケーリングファクターは「2/3（≈0.667）」であり、「1/2（=0.50）」と混同させた引っかけ問題です。",
+      ref: "BNBC 2020 Part VI, Ch.2, Sec 2.1.3 (Design Earthquake)",
+      bsl: "日本では建築基準法施行令第88条に基づく「極めて稀（レベル2）」と「稀（レベル1）」の2段階設計が用いられます。BNBCのMCEの2/3スケーリングはASCE 7（米国設計規準）に準拠した体系で、日本とは地震設計思想の枠組みが異なります。"
+    }
+  },
+  {
+    id: 19,
+    part: "Part VII, Chapter 1",
+    theme: "施工責任と施工管理",
+    instruction: "最も正しいものはどれか",
+    text: "施工責任および施工管理に関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "Part VIIの施工規定は新築工事にのみ適用され、既存建物の改修・補修・除去または解体工事には適用されない。",
+      "Part VIIの規定は、バングラデシュ政府の各種法律・規制・安全基準を無効化するものであり、本コードの施工規定が常に優先して適用される。",
+      "Part VIIの規定は、建設現場での施工責任・施工慣行・資材保管・積み重ね・取り扱い・施工中安全・維持管理・改修・補強等を対象とし、すべての新築・改修・補修・除去・解体工事に適用される。",
+      "本コードの施工規定が地方自治体・公社等が定める安全基準や関係法令と相違する場合は、常に本コードの規定が優先して適用される。"
+    ],
+    answer: 2,
+    explanation: {
+      verdict: "選択肢3が正しいです。",
+      reason: "Part VII, Ch.1, Sec 1.2に「The provisions of this part shall apply to all construction operations viz. erection, alteration, repair, removal or demolition of buildings and structures.」と明記されており、新築のみに限定されません。選択肢2と4は誤り（Sec 1.2に「Nothing herein contained shall be construed to nullify any rules, regulations...（本コードは他の法令を無効化するものではない）」と規定され、地方規制が優先する場合もあります）。",
+      ref: "BNBC 2020 Part VII, Ch.1, Sec 1.2",
+      bsl: "日本では建築基準法と労働安全衛生法（施工中安全）はそれぞれ独立した規制体系を持ちます。BNBCのPart VIIは施工の安全・品質を一体的に規制するという点で日本より統合的な構成を採っています。"
+    }
+  },
+  {
+    id: 20,
+    part: "Part VII, Chapter 3",
+    theme: "施工中の安全管理",
+    instruction: "最も正しいものはどれか",
+    text: "施工中の安全管理に関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "すべての作業員は、BDS 1360に基づく安全ゴーグルを作業中常時着用しなければならない。",
+      "高層建築物の建設中は、建物外周にナイロンネットを作業レベルから3〜4 m下方に設置しなければならない。",
+      "掘削機械等の重機は、溝の縁から最低でも溝の深さと同じ距離以上離して配置しなければならず、この離隔距離に上限はない。",
+      "建設現場では男女共用のトイレ施設を設置すれば足りる。"
+    ],
+    answer: 1,
+    explanation: {
+      verdict: "選択肢2が正しいです。",
+      reason: "Sec 3.2.2の規定通りです。「作業レベルから3〜4 m下方にナイロンネット設置」は正確です。選択肢1は誤り（BDS 1360の安全ゴーグルは「穿孔・切断・溶接等で目に危険が生じる作業に従事する者」のみに適用。常時着用が義務付けられているのはヘルメット（BDS 1265/1266）です）。選択肢3は誤り（Sec 3.3.2に「最大6 mという上限」が明記されています）。選択肢4は誤り（Sec 3.2.3に「男女別の衛生・洗浄施設の提供が必要」と明記）。",
+      ref: "BNBC 2020 Part VII, Ch.3, Sec 3.2.1; Sec 3.2.2; Sec 3.2.3; Sec 3.3.2",
+      bsl: "日本の労働安全衛生規則では個人用保護具（ヘルメット・ゴーグル等）の着用義務が作業種別ごとに規定されています。BNBCも同様の考え方を採っていますが、具体的なBDS規格番号を条文に記載している点が特徴的です。"
+    }
+  },
+  {
+    id: 21,
+    part: "Part VII, Chapter 4",
+    theme: "解体工事の手続きと安全措置",
+    instruction: "最も正しいものはどれか",
+    text: "解体工事の手続きと安全措置に関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "解体工事の計画・監理は許可を受けた建設会社が担当すれば足りる。建築士または構造技術者による解体計画の承認は不要である。",
+      "解体工事着手前に、隣接する各敷地・建物・構造物の所有者に対し、少なくとも1週間前に書面による通知を行わなければならない。また、隣接地への立入りのために所有者から書面による許可を事前に取得する必要がある。",
+      "解体工事中は、すべての公道の通行を閉鎖し、安全が確認されるまでの間、代替経路を確保しなければならない。",
+      "解体工事において爆発物を使用する場合、事前の特別な許可取得や正式な通知は不要であり、爆破作業前に隣接する建物の居住者に口頭で通知するのみで足りる。"
+    ],
+    answer: 1,
+    explanation: {
+      verdict: "選択肢2が正しいです。",
+      reason: "Sec 4.1.3の規定通りです。「着工少なくとも1週間前の書面通知」と「立入りのための書面許可取得」の両方が正確に記述されています。選択肢1は誤り（Sec 4.1.2に「Authority認定の経験を持つEngineer-in-chargeによる計画が必要」）。選択肢3は誤り（Sec 4.1.5に「すべての公道は、避けられない状況でない限り常に開放を維持する」）。選択肢4は誤り（Sec 4.1.4に「管轄機関からの許可取得」と「一般市民・隣接地所有者への事前通知」が義務付けられています）。",
+      ref: "BNBC 2020 Part VII, Ch.4, Sec 4.1.3; Sec 4.1.4; Sec 4.1.5",
+      bsl: "日本では建築基準法第15条に基づく解体工事の届出義務があり、さらに石綿障害予防規則等の特殊な規定も適用されます。BNBCの解体工事における隣接地所有者への1週間前書面通知義務は日本の規定よりも明確な手続き規定です。"
+    }
+  },
+  {
+    id: 22,
+    part: "Part VIII, Chapter 5",
+    theme: "給水設備の適用範囲",
+    instruction: "最も不適当なものはどれか",
+    text: "給水設備に関する次の記述のうち、最も不適当なものはどれか。",
+    options: [
+      "Part VIII Chapter 5の目的は、建物およびその敷地内における給水・配水システムの設計・設置・維持管理の最低基準を定め、用途分類ごとの必要水量に関するガイドラインを提供することである。",
+      "「逆サイフォン（Back Siphonage）」とは、給水管内の圧力低下により、使用済み・汚染または汚濁した水が配管設備または容器から給水管に逆流することをいう。",
+      "Part VIII Chapter 5の規定は、工業プロセス用の給水・市街地の街路散水・消火栓等の市街地使用の給水も対象とする包括的な給水規制である。",
+      "「エアギャップ（Air Gap）」とは、水を供給するパイプまたは蛇口の最低開口部と、受水槽・衛生器具等の洪水面縁（Flood Level Rim）との間の自由大気中の垂直距離をいう。"
+    ],
+    answer: 2,
+    explanation: {
+      verdict: "選択肢3が不適当です。",
+      reason: "Sec 5.1.3に「The provisions stated herein do not cover the requirements of water supply for industrial plants and process, municipal uses, viz. street washing, street hydrant, etc.（本章の規定は、工業プロセス用給水・街路散水・街路消火栓等の市街地使用を対象としない）」と明確に適用除外が規定されています。「これらも包括的に規制する」という本選択肢は適用範囲を誤って拡大しており、完全に誤りです。",
+      ref: "BNBC 2020 Part VIII, Ch.5, Sec 5.1.3",
+      bsl: "日本では水道法（水道施設・供給）と建築基準法施行令第129条の2の5（建築物の給水・排水設備）がそれぞれ管轄を持ちます。BNBCも建物内給水に限定した規制という観点では日本と同様の立場を取っています。"
+    }
+  },
+  {
+    id: 23,
+    part: "Part IX, Chapter 1",
+    theme: "既存建築物への適用範囲",
+    instruction: "最も正しいものはどれか",
+    text: "既存建築物への法規適用に関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "Part IXの規定はOccupancy A〜Mのすべての既存建築物に適用されるが、指定機関が歴史的・建築的価値を有すると認定・分類した建物にはPart IXの規定は適用されず、代わりにPart I（Sec 1.5）・Part III（Sec 1.16）およびPart IX Chapter 3の規定が適用される。",
+      "既存建築物の一部の用途変更は、変更後の用途が変更前と同一の用途グループ（Occupancy Group）内であれば、許可機関の承認なしに行うことができる。",
+      "既存建築物を新たな用途グループに変更する場合、建物所有者の経済的負担を考慮して旧用途グループの規定に基づきコンプライアンスを判断することができる。",
+      "既存建築物に対する増改築・用途変更を行う際、増改築によって建物が現状より不衛生にならないことが要件とされているが、現行基準への完全な適合は求められない。"
+    ],
+    answer: 0,
+    explanation: {
+      verdict: "選択肢1が正しいです。",
+      reason: "Sec 1.2.1の規定を正確に反映しています。Part IXはOccupancy A〜Mの既存建物に適用されますが、歴史的・建築的価値のある建物は除外され、代替規定としてPart I Sec 1.5、Part III Sec 1.16、Part IX Ch.3が適用されます。選択肢2は誤り（Sec 1.2.3.1：同一グループ内でも許可が必要）。選択肢3は誤り（Sec 1.2.2.3：新用途の規定を使用してコンプライアンスを判断）。選択肢4は誤り（Sec 2.1.1.3：増改築部分は新建物の要件に適合しなければならない）。",
+      ref: "BNBC 2020 Part IX, Ch.1, Sec 1.2.1; Sec 1.2.2.3; Sec 1.2.3.1",
+      bsl: "日本の建築基準法第3条には「既存不適格建築物」制度があり、法改正前に適法に建設された建物については従前の規定が適用される場合があります。BNBCには相当する体系的な「既存不適格」概念がなく、原則として現行基準への適合が求められます。"
+    }
+  },
+  {
+    id: 24,
+    part: "Part IX, Chapter 2",
+    theme: "既存建築物の評価・コンプライアンス",
+    instruction: "最も不適当なものはどれか",
+    text: "既存建築物の評価・コンプライアンスに関する次の記述のうち、最も不適当なものはどれか。",
+    options: [
+      "既存建築物の用途変更・増改築の評価においては、計画要件（Planning Requirements）に加え、公共安全および環境持続可能性に関する要件を考慮しなければならない。",
+      "既存建築物への増改築は、それによって建物の防火安全・生命安全・構造安全または環境への悪影響が生じる場合には行ってはならない。",
+      "歴史的・建築的価値のある建物の保存を促進するため、許可機関は建物所有者への補償として、開発権移転（TDR）をAppendix E, Part 3の規定に従い移転することができる。",
+      "既存建築物への増改築部分は新築建物の要件を満たせば足りるため、既存部分が現行コードの衛生基準を下回っていても、それ自体が増改築の禁止事由とはならない。"
+    ],
+    answer: 3,
+    explanation: {
+      verdict: "選択肢4が不適当です。",
+      reason: "Sec 2.1.1.3（Part IX, Ch.2）に「the proposed alteration or addition shall not make the building less sanitary than present（増改築によって建物を現在よりも不衛生にしてはならない）」と規定されています。「既存部分が現行基準を下回っていても禁止事由にならない」という記述は、この「悪化禁止」原則と矛盾します。増改築によって衛生水準が現状より悪化する場合は明示的に禁止されます。",
+      ref: "BNBC 2020 Part IX, Ch.2, Sec 2.1.1.3",
+      bsl: "日本の建築基準法では「既存不適格建築物」に対する増改築の際、一定割合以内の増改築であれば既存部分に現行基準の適用を要しない「2分の1以下増改築の特例」（令第137条の2等）がありますが、衛生設備の悪化は認められません。"
+    }
+  },
+  {
+    id: 25,
+    part: "Part IX, Chapter 3",
+    theme: "歴史的建造物の保全",
+    instruction: "最も正しいものはどれか",
+    text: "歴史的建造物の保全に関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "「保全（Conservation）」とは、既存の建物・建物群・景観等を保持し、補修や変更が必要な場合であってもその特性や詳細を変更または破壊しないよう努めるプロセスであり、できる限り元の素材を保存することを基本とする。",
+      "「復元（Restoration）」とは、建物を完全に新建材で再建することを指し、元の構造は一切残さないことを前提とするプロセスである。",
+      "「地区保全（Area Conservation）」は、個々の建物の保全のみを対象とするものであり、歴史的地区に属する建物群や遺産通り（Heritage Streets）に隣接する建物は対象に含まれない。",
+      "保全活動においては、国際条約と国内法の間に矛盾が生じた場合は、常に国際条約が優先して適用される。"
+    ],
+    answer: 0,
+    explanation: {
+      verdict: "選択肢1が正しいです。",
+      reason: "Sec 3.2.1（Conservation）の定義を正確に反映しています。「元の素材をできる限り保存する（preserving as much original fabric as possible）」という保全の基本原則が正確に記述されています。選択肢2は誤り（Restoration は元の形への修復であり「新建材での完全再建」ではなく「できる限り元の材料・施工技法を複製する」こととされています）。選択肢3は誤り（Sec 3.2.3に歴史的地区や遺産通りに隣接する建物も対象と明記）。選択肢4は誤り（Sec 3.1に「国内法と国際条約はバランスを取る」と記述されており一方的優先関係はない）。",
+      ref: "BNBC 2020 Part IX, Ch.3, Sec 3.2.1; Sec 3.2.2; Sec 3.2.3",
+      bsl: "日本では文化財保護法（国・重要文化財等の指定・保護）と建築基準法の調整が必要です。BNBCのConservation概念はユネスコ等の国際基準を参照しつつ国内法との整合を図る姿勢が明示されています。"
+    }
+  },
+  {
+    id: 26,
+    part: "Part X, Chapter 2",
+    theme: "屋外広告物：設計荷重",
+    instruction: "最も正しいものはどれか",
+    text: "屋外広告物・サイン構造物に関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "屋外広告物・サイン構造物の設計においては、風荷重と地震荷重を組み合わせて同時に考慮することが義務付けられており、組み合わせた荷重に対して安全であることが要求される。",
+      "屋外広告物のすべての構造設計はPart 6 Chapter 2（Loads on Buildings and Structures）の規定に従って風荷重・地震荷重・その他の荷重に耐えるよう設計されなければならない。ただし風荷重と地震荷重の組み合わせは不要であり、より大きな応力を生じさせる荷重を採用する。",
+      "屋外広告物のすべての材料はPart 5（Building Materials）の仕様に適合しなければならないが、広告物に固有の審美的要素については材料基準の適用が免除される。",
+      "屋外広告物の構造設計基準（Sec 2.1.2）はPart 6 Chapter 1（General Design Requirements）を準用するが、Part 7 Chapter 1（Constructional Responsibilities）の施工要件は適用されない。"
+    ],
+    answer: 1,
+    explanation: {
+      verdict: "選択肢2が正しいです。",
+      reason: "Sec 2.1.1の規定通り。「風荷重と地震荷重の組み合わせは不要（shall not be required）。より大きな応力を生じさせる荷重を採用する（Loading that produces higher stresses shall be used）」という重要な規定を正確に反映しています。選択肢1は「組み合わせが義務」と条文と正反対です。選択肢3・4の追加条件は条文に根拠がありません。",
+      ref: "BNBC 2020 Part X, Ch.2, Sec 2.1.1",
+      bsl: "日本の建築基準法施行令第88条では、地震力と風圧力は通常独立して設計されますが、BNBCは「どちらか大きい方で設計」という合理的かつ実務的なアプローチを採用しており、設計の簡略化に寄与しています。"
+    }
+  },
+  {
+    id: 27,
+    part: "Part X, Chapter 2",
+    theme: "屋外広告物：材料・構造規定",
+    instruction: "最も不適当なものはどれか",
+    text: "屋外広告物の構造・材料規定に関する次の記述のうち、最も不適当なものはどれか。",
+    options: [
+      "地上サイン（Ground Sign）は高さ6 m以下の場合、可燃材料で建設することが認められている。",
+      "電気サイン（Electric Sign）の建設には、本コードで定める承認プラスチック（Approved Plastic）以外の可燃材料は使用してはならない。",
+      "壁面サイン（Wall Sign）において承認プラスチックを使用する場合、各セクションは面積20 m²以下とし、横方向に1 m、縦方向に2 mの間隔を空けて設置しなければならない。",
+      "非支持（Unbraced）サインの基礎は水平・垂直・転倒に対する力に抵抗するよう設計されなければならず、アンカーは転倒に抵抗するために必要な力の25%増の有効引き抜き力に対応する設計が必要であり、無補強パラペット壁への接続は禁止される。"
+    ],
+    answer: 0,
+    explanation: {
+      verdict: "選択肢1が不適当です。",
+      reason: "Sec 2.2.2の規定は「地上サイン（Ground Signs）が高さ6 m以下の場合、本コードの要件を満たすいかなる材料（any material）でも建設できる」というものです。「可燃材料で建設することが認められている」という選択肢は「可燃材料のみが認められる」という誤った読み取りを含んでいます。正確には「可燃・不燃を問わずあらゆる材料が認められる」であり、可燃材料に限定した記述は誤りです。",
+      ref: "BNBC 2020 Part X, Ch.2, Sec 2.2.2",
+      bsl: "日本では屋外広告物法（都道府県・市町村条例）と建築基準法施行令第138条（工作物）の両方が関連します。BNBCがPart Xで屋外広告物を独立したPartとして包括的に規制する構成は日本とは制度的に異なります。"
+    }
+  },
+  {
+    id: 28,
+    part: "Part X, Chapter 2",
+    theme: "屋外広告物：種別ごとの要件",
+    instruction: "最も正しいものはどれか",
+    text: "各種サインの特定要件に関する次の記述のうち、最も正しいものはどれか。",
+    options: [
+      "可燃材料構造の屋根の上に設置されるルーフサイン（Roof Sign）は、高さ・面積にかかわらず可燃材料で建設することができる。",
+      "不燃材料構造・可燃材料構造を問わず、すべての種別の屋根の上に設置されるルーフサインが可燃材料で建設できるのは、高さ1.5 m以下かつ面積5 m²以下の場合に限られる。",
+      "電気サイン（Electric Sign）への承認プラスチックの使用は、壁面サイン（Wall Sign）以外の種別のサインには一切認められない。",
+      "可燃材料構造の壁に設置される壁面サイン（Wall Sign）は、電気を使用しない場合に限り可燃材料で建設することができるが、電気を使用する場合は可燃材料の全面禁止となる。"
+    ],
+    answer: 1,
+    explanation: {
+      verdict: "選択肢2が正しいです。",
+      reason: "Sec 2.2.2(b)「On roofs of any type of construction, roof signs not higher than 1.5 m and not exceeding 5 m² in area may be constructed of combustible materials.」の規定通りです。「どんな種別の屋根でも、高さ1.5 m以下かつ面積5 m²以下に限り可燃材料使用可」という条件を正確に記述しています。選択肢1は「高さ・面積にかかわらず」が誤り。選択肢3は誤り（Sec 2.2.4に「壁面サイン以外のサインにも承認プラスチックの使用が認められる（管轄機関の承認を条件として）」）。",
+      ref: "BNBC 2020 Part X, Ch.2, Sec 2.2.2(a)(b); Sec 2.2.4",
+      bsl: "日本では屋外広告物の材料に関する規定は主として各都道府県の屋外広告物条例に委ねられており、全国統一の材料基準を法定しているBNBCとは規制の枠組みが大きく異なります。"
+    }
+  },
+  {
+    id: 29,
+    part: "Part III, Chapter 1",
+    theme: "境界塀・アクセス道路・建物線",
+    instruction: "最も正しいものはどれか",
+    text: "建物の敷地に関する規定（境界塀・アクセス道路・建物線）について、最も正しいものはどれか。",
+    options: [
+      "固体（Solid）境界塀は高さ2.75 m未満まで許可不要であり、格子・スクリーン等で構成されるオープン境界塀は高さ1.5 m未満まで許可不要である。",
+      "消防活動用車両の通路（Fire Apparatus Access Road）の最低有効幅は4.8 mであり、最低垂直クリアランスは5 mでなければならない。",
+      "業務・物販用途以外の建物において、キャンティレバー型キャノピーは成形地盤面（Formation Level）から2.0 m以上の高さがあれば、敷地の義務的オープンスペース内に突出させることができる。",
+      "道路境界線の地下部分については、道路用地に0.3 mまで越境する境界塀の基礎が許容されるが、その部分は地盤面（Grade）から少なくとも1.5 m以下の深さに設置されなければならない。"
+    ],
+    answer: 1,
+    explanation: {
+      verdict: "選択肢2と4が正しい内容を含みますが、出題の主眼は選択肢2（消防アクセス道路）です。",
+      reason: "選択肢2：Sec 1.7(b)の規定通りです（最低幅4.8 m、最低垂直クリアランス5 m）。選択肢4も正しい内容を含みます（Sec 1.11(a)：0.3 m以下越境、地盤面から1.5 m以下の深さ）。選択肢1は誤り（固体塀は1.5 m未満、開放塀は2.75 m未満が正しく、逆になっています）。選択肢3は誤り（キャノピーの突出許容高さは「2.5 m以上」が正しく、Sec 1.8.11.5）。",
+      ref: "BNBC 2020 Part III, Ch.1, Sec 1.7(b); Sec 1.5.4.1; Sec 1.8.11.5; Sec 1.11(a)",
+      bsl: "日本では建築基準法施行令第130条の2（消防活動に必要な通路）および第119条（廊下幅）の体系で消防車の通行確保が規定されています。BNBCのFire Apparatus Access Roadの「幅4.8 m・垂直クリアランス5 m」という具体的数値は実務上の重要指標です。"
+    }
+  },
+  {
+    id: 30,
+    part: "Part II, Chapter 3",
+    theme: "FAR算定・設計者資格",
+    instruction: "最も不適当なものはどれか",
+    text: "床面積率（FAR）の算定および設計者資格に関する次の記述のうち、最も不適当なものはどれか。",
+    options: [
+      "FAR算定から除外されるためには、当該フロアの3分の2以上が駐車場に専用されており、かつ残余の3分の1以下が主用途の付属設備（機械室・電気サブステーション・警備小屋・水槽・ポンプ室・階段・エレベーター等）に使用されていることが条件となる。",
+      "Building Category IVの建築設計（Architectural Design）に署名できる登録専門家は、8年以上の実務経験を有する建築士（Architect）である。同種の業務に土木技術者（Civil Engineer）は不適格（Not Eligible: NE）とされている。",
+      "Building Category IIの建物において、ダイプロマ建築士（Diploma Architect）は5年以上の実務経験があれば建築設計に署名することができる。",
+      "Building Category IVの構造設計（Structural Design）に署名するためには、構造設計の実務経験が5年以上ある土木技術者であることが条件となる。構造修士号（M.S in Structural Engineering）取得者の場合は4年以上の実務経験が必要である。"
+    ],
+    answer: 3,
+    explanation: {
+      verdict: "選択肢4が不適当です。",
+      reason: "Table 2.3.4において、Building Category IVの構造設計に署名できる条件は：①Civil Engineer with experience in structural design or PEng.：合計8年（うち構造設計5年）、②Civil Engineer with M.S in Structural Engineering：合計8年（うち構造設計4年）です。本選択肢は「5年以上の経験があれば足りる」「修士号取得者は4年」と記述していますが、正確には「合計8年」の実務経験が必要であり（構造設計経験5年はその内数）、数値を実際より少なく記述している点が誤りです。",
+      ref: "BNBC 2020 Part II, Ch.3, Table 2.3.4",
+      bsl: "日本では構造設計一級建築士（建基法第10条の2）の資格制度があり、一定規模・高さ以上の建物の構造設計は構造設計一級建築士でなければ署名できません。BNBCの経験年数ベースの要件は日本の国家資格制度とは異なる資格認定の仕組みです。"
+    }
+  }
+];
+
+let registrant = {};
+let answers = new Array(30).fill(null);
+let timerInterval = null;
+let secondsLeft = 3600;
+let startTime = null;
+let currentQ = 0;
+let submitted = false;
+const STORAGE_KEY = 'bnbc_results_v1';
+function loadResults(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch(e){return[]}}
+function saveResult(r){const a=loadResults();a.push(r);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(a))}catch(e){}}
+
+function proceedToCover(){
+  const name=document.getElementById('f-name').value.trim();
+  const desig=document.getElementById('f-designation').value.trim();
+  const circle=document.getElementById('f-circle').value.trim();
+  const err=document.getElementById('reg-error');
+  // Clear errors
+  ['f-name','f-designation','f-circle'].forEach(id=>document.getElementById(id).classList.remove('error'));
+  if(!name||!desig||!circle){
+    err.style.display='block';
+    if(!name)document.getElementById('f-name').classList.add('error');
+    if(!desig)document.getElementById('f-designation').classList.add('error');
+    if(!circle)document.getElementById('f-circle').classList.add('error');
+    return;
+  }
+  err.style.display='none';
+  registrant={name,designation:desig,circle,lang:'ja'};
+  document.getElementById('reg-screen').style.display='none';
+  document.getElementById('cover-screen').style.display='block';
+}
+
+function startTimer(){
+  document.getElementById('header-bottom').style.display='flex';
+  startTime=Date.now();
+  timerInterval=setInterval(()=>{
+    secondsLeft--;
+    const m=Math.floor(secondsLeft/60),s=secondsLeft%60;
+    const el=document.getElementById('timer-display');
+    el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(secondsLeft<=300)el.classList.add('urgent');
+    if(secondsLeft<=0){clearInterval(timerInterval);submitExam();}
+  },1000);
+}
+function buildQGrid(){
+  const grid=document.getElementById('q-grid');grid.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const a=document.createElement('a');a.href='#q-'+(i+1);
+    a.className='q-dot'+(answers[i]!==null?' answered':'')+(i===currentQ?' current':'');
+    a.textContent=i+1;a.onclick=()=>{currentQ=i;updateSidebar();};grid.appendChild(a);
+  });
+}
+function updateSidebar(){
+  buildQGrid();
+  const ans=answers.filter(a=>a!==null).length;
+  document.getElementById('stat-answered').textContent=ans;
+  document.getElementById('stat-unanswered').textContent=30-ans;
+  document.getElementById('stat-current').textContent='No.'+(currentQ+1);
+  document.getElementById('answered-count').textContent=`${ans} / 30 解答済`;
+  document.getElementById('progress-bar-inner').style.width=(ans/30*100)+'%';
+}
+function buildExam(){
+  const c=document.getElementById('questions-container');c.innerHTML='';
+  QUESTIONS.forEach((q,qi)=>{
+    const block=document.createElement('div');block.className='question-block';block.id='q-'+(qi+1);
+    const opts=q.options.map((opt,oi)=>`
+      <label class="option-label" id="opt-${qi}-${oi}">
+        <input type="radio" name="q${qi}" value="${oi}" onchange="selectAnswer(${qi},${oi})">
+        <span class="option-marker">${['①','②','③','④'][oi]}</span>
+        <span class="option-text">${opt}</span>
+      </label>`).join('');
+    block.innerHTML=`
+      <div class="q-header"><div class="q-num">${qi+1}</div><div class="q-meta"><div class="q-part">${q.part} ／ ${q.theme}</div><div class="q-instruction">次の記述のうち、${q.instruction}。</div></div></div>
+      <div class="q-body"><div class="q-text">${q.text}</div><div class="options">${opts}</div><div class="explanation" id="exp-${qi}"></div></div>
+      <div class="q-nav">
+        <button class="nav-btn" onclick="scrollToQ(${qi-1})" ${qi===0?'disabled':''}>← 前の問題</button>
+        <button class="nav-btn primary" onclick="scrollToQ(${qi+1})" ${qi===29?'disabled':''}>次の問題 →</button>
+      </div>`;
+    c.appendChild(block);
+  });
+}
+function scrollToQ(qi){if(qi<0||qi>29)return;document.getElementById('q-'+(qi+1))?.scrollIntoView({behavior:'smooth',block:'start'});currentQ=qi;updateSidebar();}
+function selectAnswer(qi,oi){if(submitted)return;answers[qi]=oi;for(let i=0;i<4;i++)document.getElementById(`opt-${qi}-${i}`)?.classList.toggle('selected',i===oi);currentQ=qi;updateSidebar();}
+function startExam(){
+  document.getElementById('cover-screen').style.display='none';
+  document.getElementById('exam-screen').style.display='block';
+  document.getElementById('sidebar').style.display='block';
+  buildExam();buildQGrid();updateSidebar();startTimer();
+}
+function submitExam(){
+  if(submitted)return;
+  const ua=answers.filter(a=>a===null).length;
+  if(ua>0&&secondsLeft>0){if(!confirm(`未回答の問題が${ua}問あります。このまま提出しますか？`))return;}
+  submitted=true;clearInterval(timerInterval);
+  const tt=Math.round((Date.now()-startTime)/1000);
+  const correct=answers.filter((a,i)=>a===QUESTIONS[i].answer).length;
+  const wrong=answers.filter((a,i)=>a!==null&&a!==QUESTIONS[i].answer).length;
+  const skipped=answers.filter(a=>a===null).length;
+  const pct=Math.round(correct/30*100);
+  saveResult({id:Date.now()+'_'+Math.random().toString(36).substr(2,6),timestamp:new Date().toISOString(),...registrant,score:correct,total:30,pct,wrong,skipped,timeTaken:tt,answers:answers.map((a,i)=>({q:i+1,selected:a,correct:QUESTIONS[i].answer,isCorrect:a===QUESTIONS[i].answer}))});
+  document.getElementById('exam-screen').style.display='none';
+  document.getElementById('result-screen').style.display='block';
+  document.getElementById('header-bottom').style.display='none';
+  const mins=Math.floor(tt/60),secs=tt%60;
+  document.getElementById('result-hero').innerHTML=`
+    <div class="result-score">${correct} <span style="font-size:2rem">/ 30</span></div>
+    <div class="result-pct">正答率 ${pct}%</div>
+    <div class="result-thankyou">✅ 受験完了 — お疲れさまでした</div>
+    <div style="color:var(--ink-light);font-size:.8rem;margin-top:.5rem">所要時間：${mins}分${secs}秒</div>
+    <div class="result-breakdown">
+      <div class="rb-card c"><div class="rb-val">${correct}</div><div class="rb-lbl">正答</div></div>
+      <div class="rb-card w"><div class="rb-val">${wrong}</div><div class="rb-lbl">誤答</div></div>
+      <div class="rb-card s"><div class="rb-val">${skipped}</div><div class="rb-lbl">未回答</div></div>
+    </div>`;
+  document.getElementById('result-registrant').innerHTML=`
+    <h3>受験者情報</h3>
+    <div class="rr-grid">
+      <div class="rr-item"><div class="rr-label">নাম</div><div class="rr-val">${registrant.name}</div></div>
+      <div class="rr-item"><div class="rr-label">পদবী</div><div class="rr-val">${registrant.designation}</div></div>
+      <div class="rr-item" style="grid-column:1/-1"><div class="rr-label">সার্কেল/বিভাগ/শাখা</div><div class="rr-val">${registrant.circle}</div></div>
+    </div>`;
+  const parts=[{label:'Part I',qs:[0,1]},{label:'Part II',qs:[2,3,29]},{label:'Part III',qs:[4,5,6,7,8,28]},{label:'Part IV',qs:[9,10,11,12,13]},{label:'Part V',qs:[14,15]},{label:'Part VI',qs:[16,17]},{label:'Part VII',qs:[18,19,20]},{label:'Part VIII',qs:[21]},{label:'Part IX',qs:[22,23,24]},{label:'Part X',qs:[25,26,27]}];
+  document.getElementById('cat-breakdown').innerHTML=parts.map(p=>{const c=p.qs.filter(qi=>answers[qi]===QUESTIONS[qi].answer).length;const n=p.qs.length;return`<div class="cat-row"><span class="cat-label">${p.label}</span><div class="cat-bar-wrap"><div class="cat-bar" style="width:${Math.round(c/n*100)}%"></div></div><span class="cat-score">${c}/${n}</span></div>`;}).join('');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function reviewAnswers(){
+  const area=document.getElementById('review-area');area.style.display='block';
+  area.innerHTML='<p style="text-align:center;color:var(--ink-light);font-size:.84rem;margin-bottom:1.5rem">全30問の解説を表示しています</p>';
+  QUESTIONS.forEach((q,qi)=>{
+    const ua=answers[qi];const isC=ua===q.answer;
+    const block=document.createElement('div');block.className='question-block';block.style.marginBottom='1.5rem';
+    const opts=q.options.map((opt,oi)=>{let cls=oi===q.answer?'correct-ans':(oi===ua&&!isC?'wrong-ans':'');return`<div class="option-label ${cls}" style="cursor:default"><span class="option-marker">${['①','②','③','④'][oi]}</span><span class="option-text">${opt}${oi===q.answer?' ✅':''}${oi===ua&&!isC?' ❌':''}</span></div>`;}).join('');
+    const exp=q.explanation;const v=isC?'正解':(ua===null?'未回答':'不正解');const vc=isC?'correct':'wrong';
+    block.innerHTML=`
+      <div class="q-header"><div class="q-num">${qi+1}</div><div class="q-meta"><div class="q-part">${q.part} ／ ${q.theme}</div><div class="q-instruction">${q.instruction}。</div></div></div>
+      <div class="q-body"><div class="q-text">${q.text}</div><div class="options">${opts}</div>
+        <div class="explanation show">
+          <div class="exp-verdict ${vc}">${v}　正答：${'①②③④'[q.answer]}</div>
+          <div class="exp-section"><div class="exp-section-title">解説</div><div class="exp-content">${exp.reason}</div></div>
+          <div class="exp-section"><div class="exp-section-title">根拠条文</div><span class="exp-ref">${exp.ref}</span></div>
+          <div class="exp-bsl">${exp.bsl}</div>
+        </div>
+      </div>`;
+    area.appendChild(block);
+  });
+  area.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function restartExam(){
+  if(!confirm('試験を最初からやり直しますか？'))return;
+  answers=new Array(30).fill(null);submitted=false;secondsLeft=3600;currentQ=0;registrant={};
+  clearInterval(timerInterval);
+  document.getElementById('timer-display').textContent='60:00';
+  document.getElementById('timer-display').classList.remove('urgent');
+  document.getElementById('result-screen').style.display='none';
+  document.getElementById('header-bottom').style.display='none';
+  ['f-name','f-designation','f-circle'].forEach(id=>{document.getElementById(id).value='';document.getElementById(id).classList.remove('error');});
+  document.getElementById('reg-error').style.display='none';
+  document.getElementById('reg-screen').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script></body></html>
